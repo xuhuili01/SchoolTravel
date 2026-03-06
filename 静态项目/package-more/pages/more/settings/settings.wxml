@@ -1,0 +1,90 @@
+<!--pages/more/settings/settings.wxml-->
+<view class="settings-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">设置</text>
+    <text class="page-subtitle">个性化您的使用体验</text>
+  </view>
+
+  <!-- 通知设置 -->
+  <view class="settings-section">
+    <view class="section-title">通知设置</view>
+    <view class="settings-list">
+      <view class="setting-item">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/chats_regular_F97316_24px.svg" mode="aspectFit"></image>
+          <text class="setting-name">消息通知</text>
+        </view>
+        <switch checked="{{messageNotification}}" bindchange="toggleMessageNotification" color="#0891B2"></switch>
+      </view>
+      <view class="setting-item">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/heart_menu_fill_EF4444_24px.svg" mode="aspectFit"></image>
+          <text class="setting-name">点赞提醒</text>
+        </view>
+        <switch checked="{{likeNotification}}" bindchange="toggleLikeNotification" color="#0891B2"></switch>
+      </view>
+      <view class="setting-item">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/star_menu_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+          <text class="setting-name">活动推送</text>
+        </view>
+        <switch checked="{{activityPush}}" bindchange="toggleActivityPush" color="#0891B2"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 通用设置 -->
+  <view class="settings-section">
+    <view class="section-title">通用设置</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="clearCache">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/gear_regular_4B5563_24px.svg" mode="aspectFit"></image>
+          <view class="setting-text">
+            <text class="setting-name">清除缓存</text>
+            <text class="setting-desc">{{cacheSize}}MB</text>
+          </view>
+        </view>
+        <view class="item-arrow">›</view>
+      </view>
+      <view class="setting-item" bindtap="checkUpdate">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/info_regular_3B82F6_24px.svg" mode="aspectFit"></image>
+          <view class="setting-text">
+            <text class="setting-name">检查更新</text>
+            <text class="setting-desc">当前版本 {{version}}</text>
+          </view>
+        </view>
+        <view class="item-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私与安全 -->
+  <view class="settings-section">
+    <view class="section-title">隐私与安全</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="viewPrivacyPolicy">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/user_regular_4B5563_24px.svg" mode="aspectFit"></image>
+          <text class="setting-name">隐私政策</text>
+        </view>
+        <view class="item-arrow">›</view>
+      </view>
+      <view class="setting-item" bindtap="viewUserAgreement">
+        <view class="setting-info">
+          <image class="setting-icon" src="/images/icons/profile/graduation-cap_fill_0891B2_24px.svg" mode="aspectFit"></image>
+          <text class="setting-name">用户协议</text>
+        </view>
+        <view class="item-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="settings-footer">
+    <text class="footer-text">校园智慧导览 v{{version}}</text>
+    <text class="footer-copyright">© 2024 校园导览团队</text>
+  </view>
+</view>

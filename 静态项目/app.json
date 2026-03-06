@@ -1,0 +1,128 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/map/map",
+    "pages/culture/culture",
+    "pages/home/home",
+    "pages/interaction/interaction",
+    "pages/profile/profile"
+  ],
+  "subpackages": [
+    {
+      "root": "package-home",
+      "pages": [
+        "pages/home/introduction/introduction",
+        "pages/interaction/publish/publish",
+        "pages/interaction/share/share",
+        "pages/interaction/points/points",
+        "pages/interaction/detail/detail"
+      ]
+    },
+    {
+      "root": "package-booking",
+      "pages": [
+        "pages/booking/booking",
+        "pages/booking/lostfound/lostfound"
+      ]
+    },
+    {
+      "root": "package-culture",
+      "pages": [
+        "pages/culture/detail/detail"
+      ]
+    },
+    {
+      "root": "package-map",
+      "pages": [
+        "pages/map/instruction/instruction",
+        "pages/map/search/search",
+        "pages/site/site"
+      ]
+    },
+    {
+      "root": "package-profile",
+      "pages": [
+        "pages/profile/edit/edit",
+        "pages/profile/posts/posts",
+        "pages/profile/likes/likes",
+        "pages/profile/bookmarks/bookmarks",
+        "pages/profile/interactions/interactions"
+      ]
+    },
+    {
+      "root": "package-school",
+      "pages": [
+        "pages/school/school",
+        "pages/school/guidance/guidance"
+      ]
+    },
+    {
+      "root": "package-more",
+      "pages": [
+        "pages/more/more",
+        "pages/more/settings/settings",
+        "pages/more/about/about"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0891B2",
+    "navigationBarTitleText": "校园智慧导览",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#9CA3AF",
+    "selectedColor": "#0891B2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "selectedIconPath": "/images/tabbar/icon_map_HL.png",
+        "iconPath": "/images/tabbar/icon_map.png",
+        "pagePath": "pages/map/map",
+        "text": "导览"
+      },
+      {
+        "selectedIconPath": "/images/tabbar/icon_collection_HL.png",
+        "iconPath": "/images/tabbar/icon_collection.png",
+        "pagePath": "pages/culture/culture",
+        "text": "文脉"
+      },
+      {
+        "selectedIconPath": "/images/tabbar/icon_home_HL.png",
+        "iconPath": "/images/tabbar/icon_home.png",
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "selectedIconPath": "/images/tabbar/icon_school_HL.png",
+        "iconPath": "/images/tabbar/icon_school.png",
+        "pagePath": "pages/interaction/interaction",
+        "text": "互动"
+      },
+      {
+        "selectedIconPath": "/images/tabbar/icon_my_HL.png",
+        "iconPath": "/images/tabbar/icon_my.png",
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "useExtendedLib": {
+    "weui": true
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "需要获取你当前位置信息"
+    }
+  },
+  "resolveAlias": {
+    "@data/*": "data/*",
+    "@libs/*": "libs/*"
+  }
+}

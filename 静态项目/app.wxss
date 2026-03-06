@@ -1,0 +1,276 @@
+/**app.wxss**/
+
+/* 全局样式重置 */
+page {
+  height: 100%;
+  width: 100%;
+  background-color: #f9fafb;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', SimSun, sans-serif;
+}
+
+/* 设计系统 - 颜色变量 */
+:root {
+  /* 主色调 - 青蓝色（探索、导航） */
+  --primary-color: #0891b2;
+  --primary-color-dark: #0e7490;
+  --primary-color-light: #ecfeff;
+
+  /* 辅助色 - 活力橙（行动、目的地） */
+  --secondary-color: #f97316;
+
+  /* 强调色 - 琥珀金（发现、收藏） */
+  --accent-color: #f59e0b;
+
+  /* 功能色 */
+  --success-color: #10b981;
+  --warning-color: #fbbf24;
+  --danger-color: #ef4444;
+  --info-color: #3b82f6;
+
+  /* 文字色 */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+
+  /* 背景与边框 */
+  --border-color: #e5e7eb;
+  --background-color: #f9fafb;
+  --card-background: #ffffff;
+  --map-background: #f3f4f6;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* 通用容器样式 */
+.container {
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--card-background);
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx var(--shadow-color);
+  margin: 20rpx;
+  padding: 30rpx;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 30rpx var(--shadow-color);
+}
+
+/* 按钮样式 */
+.btn {
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  color: white;
+}
+
+.btn-primary:active {
+  background: linear-gradient(135deg, #0e7490, #0891b2);
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: white;
+}
+
+.btn-secondary:active {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background-color: var(--card-background);
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+}
+
+.btn-outline:active {
+  background-color: var(--primary-color-light);
+}
+
+/* 输入框样式 */
+.input {
+  border: 2rpx solid var(--border-color);
+  border-radius: 12rpx;
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
+  background-color: var(--card-background);
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4rpx var(--primary-color-light);
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+  background-color: var(--primary-color-light);
+  color: var(--primary-color);
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag-secondary {
+  background-color: #fff7ed;
+  color: #f97316;
+}
+
+.tag-accent {
+  background-color: #fffbeb;
+  color: #f59e0b;
+}
+
+/* 底部文字 */
+.bottom-font {
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* 导航栏样式 */
+.nav-bar {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  color: white;
+}
+
+/* 地图标记样式 */
+.map-marker {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border: 4rpx solid white;
+  box-shadow: 0 4rpx 12rpx rgba(249, 115, 22, 0.4);
+}
+
+.map-marker-current {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  box-shadow: 0 4rpx 12rpx rgba(8, 145, 178, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 收藏/点赞图标 */
+.icon-favorite {
+  color: #f59e0b;
+}
+
+.icon-like {
+  color: #ef4444;
+}
+
+.icon-navigate {
+  color: #f97316;
+}
+
+/* 状态标签 */
+.status-open {
+  background-color: #ecfdf5;
+  color: #10b981;
+}
+
+.status-closed {
+  background-color: #fef2f2;
+  color: #ef4444;
+}
+
+.status-busy {
+  background-color: #fffbeb;
+  color: #f59e0b;
+}
+
+/* 距离/时间标签 */
+.distance-tag {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 浮动按钮 */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(249, 115, 22, 0.4);
+  z-index: 100;
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+/* 路线样式 */
+.route-line {
+  stroke: #f97316;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-line-walked {
+  stroke: #10b981;
+}
+
+/* 信息卡片 */
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 渐变文字 */
+.gradient-text {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

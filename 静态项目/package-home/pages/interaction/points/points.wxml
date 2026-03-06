@@ -1,0 +1,137 @@
+<!--pages/interaction/points/points.wxml-->
+<view class="points-container">
+  <!-- 顶部积分展示 -->
+  <view class="points-header">
+    <view class="points-info">
+      <text class="points-title">我的积分</text>
+      <view class="points-count">
+        <text class="count-number">{{currentPoints}}</text>
+        <text class="count-unit">积分</text>
+      </view>
+    </view>
+    <view class="daily-checkin" bindtap="handleSignIn">
+      <image src="/images/money.png" class="checkin-icon"></image>
+      <text class="checkin-text">{{isCheckedIn ? '已签到' : '每日签到'}}</text>
+    </view>
+  </view>
+
+  <!-- 积分标签页 -->
+  <view class="points-tabs">
+    <view
+      class="tab-item {{currentTab === 0 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-index="0"
+      hover-class="none"
+      >积分规则</view
+    >
+    <view
+      class="tab-item {{currentTab === 1 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-index="1"
+      hover-class="none"
+      >积分兑换</view
+    >
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!-- 积分规则内容 -->
+    <scroll-view scroll-y="true" class="content-scroll" style="display: {{currentTab == 0 ? 'block' : 'none'}};">
+      <view class="rules-section">
+        <text class="section-title">获取积分</text>
+        <view class="rules-list">
+          <view wx:for="{{pointsRules}}" wx:key="id" class="rule-item">
+            <view class="rule-icon">{{item.icon}}</view>
+            <view class="rule-content">
+              <text class="rule-action">{{item.action}}</text>
+              <text class="rule-desc">{{item.desc}}</text>
+            </view>
+            <view class="rule-points">+{{item.points}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="rules-section">
+        <text class="section-title">积分说明</text>
+        <view class="rules-desc">
+          <text class="desc-item">积分可用于兑换校园纪念品和专属权益</text>
+          <text class="desc-item">积分自获得之日起有效期为1年</text>
+          <text class="desc-item">每日签到积分可连续获得，连续7天额外奖励50积分</text>
+          <text class="desc-item">发布内容需审核通过后才能获得积分</text>
+          <text class="desc-item">积分不可转让，不可兑换现金</text>
+        </view>
+      </view>
+
+      <view class="rules-section">
+        <text class="section-title">等级特权</text>
+        <view class="rules-desc">
+          <text class="desc-item">青铜会员：累计100积分，解锁基础权益</text>
+          <text class="desc-item">白银会员：累计500积分，优先参与活动</text>
+          <text class="desc-item">黄金会员：累计1000积分，专属客服服务</text>
+          <text class="desc-item">钻石会员：累计5000积分，定制纪念品</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 积分兑换内容 -->
+    <scroll-view scroll-y="true" class="content-scroll" style="display: {{currentTab == 1 ? 'block' : 'none'}};">
+      <view class="rewards-section">
+        <text class="section-title">热门兑换</text>
+        <view class="rewards-list">
+          <view wx:for="{{pointsRewards}}" wx:key="id" class="reward-item">
+            <image
+              src="{{item.img}}"
+              class="reward-image"
+              mode="aspectFill"
+              binderror="imageError"
+              data-index="{{index}}"
+            ></image>
+            <view class="reward-content">
+              <view class="reward-header">
+                <view class="reward-info">
+                  <text class="reward-name">{{item.name}}</text>
+                  <text class="reward-desc">{{item.desc}}</text>
+                </view>
+                <view class="reward-points">
+                  <image src="/images/money.png" class="reward-points-icon"></image>
+                  <text>{{item.points}}积分</text>
+                </view>
+              </view>
+              <view class="reward-bottom">
+                <view
+                  class="exchange-btn {{(item.points > currentPoints || item.stock <= 0) ? 'disabled' : ''}}"
+                  bindtap="{{(item.points > currentPoints || item.stock <= 0) ? '' : 'handleExchange'}}"
+                  data-id="{{item.id}}"
+                >
+                  {{item.points > currentPoints ? '积分不足' : item.stock <= 0 ? '已兑完' : '兑换'}}
+                </view>
+                <text class="reward-stock">剩余: {{item.stock}}份</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="exchange-history">
+        <text class="section-title">兑换记录</text>
+        <view class="history-list" wx:if="{{exchangeHistory.length > 0}}">
+          <view wx:for="{{exchangeHistory}}" wx:key="id" class="history-item">
+            <view class="history-info">
+              <text class="history-name">{{item.name || ('奖励ID:' + item.rewardId)}}</text>
+              <text class="history-date">{{item.date || item.createTime}}</text>
+            </view>
+            <text class="history-status">{{item.status}}</text>
+          </view>
+        </view>
+        <view class="no-history" wx:else>
+          <text>暂无兑换记录</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

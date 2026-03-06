@@ -1,0 +1,161 @@
+<!--pages/interaction/publish/publish.wxml-->
+<view class="publish-container">
+  <!-- 内容编辑区域 -->
+  <scroll-view scroll-y="true" class="content-editor">
+    <!-- 内容类型选择 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">内容类型</text>
+      </view>
+      <view class="type-selector">
+        <view
+          class="type-item {{contentType === 'text' ? 'active' : ''}}"
+          bindtap="setContentType"
+          data-type="text"
+        >
+          <image class="type-icon" src="/images/icons/publish/article_regular_0891B2_32px.svg" mode="aspectFit"></image>
+          <text class="type-text">图文</text>
+        </view>
+        <view
+          class="type-item {{contentType === 'video' ? 'active' : ''}}"
+          bindtap="setContentType"
+          data-type="video"
+        >
+          <image class="type-icon" src="/images/icons/publish/video-camera_regular_F97316_32px.svg" mode="aspectFit"></image>
+          <text class="type-text">视频</text>
+        </view>
+        <view
+          class="type-item {{contentType === 'question' ? 'active' : ''}}"
+          bindtap="setContentType"
+          data-type="question"
+        >
+          <image class="type-icon" src="/images/icons/publish/question_regular_3B82F6_32px.svg" mode="aspectFit"></image>
+          <text class="type-text">问答</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 内容标题 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">标题</text>
+        <text class="char-count">{{title.length}}/50</text>
+      </view>
+      <input
+        class="title-input"
+        placeholder="请输入标题"
+        maxlength="50"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <!-- 内容正文 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">内容</text>
+        <text class="char-count">{{content.length}}/500</text>
+      </view>
+      <textarea
+        class="content-textarea"
+        placeholder="分享你的校园生活、学习心得或有趣见闻..."
+        maxlength="500"
+        value="{{content}}"
+        bindinput="onContentInput"
+        show-confirm-bar="{{false}}"
+      />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="section" wx:if="{{contentType === 'text'}}">
+      <view class="section-header">
+        <text class="section-title">添加图片</text>
+        <text class="upload-tip">最多9张</text>
+      </view>
+      <view class="image-uploader">
+        <view class="image-list">
+          <view wx:for="{{images}}" wx:key="index" class="image-item">
+            <image src="{{item}}" mode="aspectFill" class="uploaded-image"></image>
+            <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+              <text class="delete-icon">×</text>
+            </view>
+          </view>
+          <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+            <text class="upload-icon">+</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 视频上传 -->
+    <view class="section" wx:if="{{contentType === 'video'}}">
+      <view class="section-header">
+        <text class="section-title">上传视频</text>
+        <text class="upload-tip">50MB以内</text>
+      </view>
+      <view class="video-uploader">
+        <view class="video-preview" wx:if="{{videoUrl}}">
+          <video src="{{videoUrl}}" class="uploaded-video" controls></video>
+          <view class="delete-btn video-delete" bindtap="deleteVideo">
+            <text class="delete-icon">×</text>
+          </view>
+        </view>
+        <view class="upload-btn video-upload" bindtap="chooseVideo" wx:if="{{!videoUrl}}">
+          <image class="upload-icon" src="/images/icons/publish/video-camera_regular_F97316_32px.svg" mode="aspectFit"></image>
+          <text class="upload-text">选择视频</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 问答标签 -->
+    <view class="section" wx:if="{{contentType === 'question'}}">
+      <view class="section-header">
+        <text class="section-title">问题标签</text>
+      </view>
+      <view class="tag-selector">
+        <view
+          wx:for="{{questionTags}}"
+          wx:key="index"
+          class="tag-item {{selectedTag === item ? 'active' : ''}}"
+          bindtap="selectTag"
+          data-tag="{{item}}"
+        >
+          <text class="tag-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发布选项 -->
+    <view class="section">
+      <view class="publish-options">
+        <view class="option-item">
+          <switch checked="{{isAnonymous}}" bindchange="toggleAnonymous" />
+          <text class="option-text">匿名发布</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+
+  <!-- 底部发布按钮 -->
+  <view class="publish-button-container">
+    <button class="publish-btn" bindtap="handlePublish" disabled="{{isPublishing}}">
+      {{isPublishing ? '发布中...' : '发布'}}
+    </button>
+  </view>
+
+  <!-- 发布成功提示 -->
+  <view class="success-modal" wx:if="{{showSuccess}}">
+    <view class="modal-content">
+      <view class="success-icon">✓</view>
+      <text class="success-title">发布成功</text>
+      <text class="success-text">内容已成功发布</text>
+      <view class="modal-actions">
+        <button class="modal-btn" bindtap="goBack">返回</button>
+        <button class="modal-btn primary" bindtap="viewContent">查看</button>
+      </view>
+    </view>
+  </view>
+</view>

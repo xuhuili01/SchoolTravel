@@ -1,0 +1,384 @@
+/* pages/culture/detail/detail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.detail-image {
+  width: 100%;
+}
+
+.detail-content {
+  padding: 30rpx;
+  background-color: #fff;
+  margin-top: 20rpx;
+}
+
+.detail-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.detail-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.detail-year {
+  font-size: 24rpx;
+  color: #0891b2;
+  background-color: #ecfeff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.detail-location {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.detail-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.section-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.detail-images {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.detail-image-item {
+  width: 100%;
+  border-radius: 12rpx;
+}
+
+.detail-motto {
+  margin-top: 40rpx;
+  padding: 30rpx;
+  background-color: #ecfeff;
+  border-radius: 20rpx;
+  border-left: 6rpx solid #0891b2;
+}
+
+.motto-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+}
+
+.motto-content {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0891b2;
+  line-height: 1.8;
+}
+
+/* 新增样式 */
+.detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+  padding: 25rpx;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.meta-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meta-icon-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.meta-content {
+  flex: 1;
+}
+
+.meta-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 5rpx;
+}
+
+.meta-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.meta-features {
+  font-size: 24rpx;
+  color: #0891b2;
+  font-weight: 500;
+}
+
+.detail-tags {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.tags-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: #0891b2;
+  background-color: #ecfeff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.detail-meta-info {
+  display: flex;
+  gap: 15rpx;
+  align-items: center;
+}
+
+.detail-period {
+  font-size: 24rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.detail-significance {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  margin: 30rpx 0;
+  padding: 25rpx;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+}
+
+.significance-icon {
+  font-size: 36rpx;
+  margin-top: 5rpx;
+}
+
+.significance-content {
+  flex: 1;
+}
+
+.significance-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.significance-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.images-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.images-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15rpx;
+}
+
+.detail-image-item {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  object-fit: cover;
+}
+
+.motto-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.motto-content {
+  display: flex;
+  align-items: center;
+}
+
+.motto-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 15rpx;
+}
+
+.motto-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0891b2;
+}
+
+.feature-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.feature-icon {
+  font-size: 60rpx;
+}
+
+.feature-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 人物介绍样式 */
+.characters-section {
+  margin-top: 40rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.characters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.character-item {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+}
+
+.character-image {
+  width: 180rpx;
+  height: 240rpx;
+  border-radius: 12rpx;
+  object-fit: cover;
+}
+
+.character-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.character-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.character-basic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.character-info {
+  font-size: 24rpx;
+  color: #666;
+  background-color: #fff;
+  padding: 6rpx 15rpx;
+  border-radius: 15rpx;
+  border: 1rpx solid #e0e0e0;
+}
+
+.character-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  width: 100rpx;
+}
+
+.detail-content {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+  line-height: 1.6;
+}
+
+.character-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.quote-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  width: 100rpx;
+}
+
+.quote-content {
+  font-size: 26rpx;
+  color: #666;
+  flex: 1;
+  line-height: 1.6;
+  font-style: italic;
+  background-color: #fff;
+  padding: 15rpx;
+  border-radius: 10rpx;
+  border-left: 4rpx solid #0891b2;
+}

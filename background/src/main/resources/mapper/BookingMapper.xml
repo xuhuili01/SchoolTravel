@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.guide.mapper.BookingMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.guide.entity.Booking">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="date" property="date"/>
+        <result column="time_slot" property="timeSlot"/>
+        <result column="people_count" property="peopleCount"/>
+        <result column="name" property="name"/>
+        <result column="phone" property="phone"/>
+        <result column="note" property="note"/>
+        <result column="status" property="status"/>
+        <result column="booking_code" property="bookingCode"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO booking (user_id, date, time_slot, people_count, name, phone, note, status, booking_code)
+        VALUES (#{userId}, #{date}, #{timeSlot}, #{peopleCount}, #{name}, #{phone}, #{note}, #{status}, #{bookingCode})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM booking WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM booking WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByDate" resultMap="BaseResultMap">
+        SELECT * FROM booking WHERE date = #{date} AND status != '已取消'
+    </select>
+
+    <update id="update">
+        UPDATE booking
+        <set>
+            <if test="date != null">date = #{date},</if>
+            <if test="timeSlot != null">time_slot = #{timeSlot},</if>
+            <if test="peopleCount != null">people_count = #{peopleCount},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="note != null">note = #{note},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="bookingCode != null">booking_code = #{bookingCode}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM booking WHERE id = #{id}
+    </delete>
+
+</mapper>
+

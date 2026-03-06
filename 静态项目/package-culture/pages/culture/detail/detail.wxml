@@ -1,0 +1,178 @@
+<!--pages/culture/detail/detail.wxml-->
+<view class="container" wx:if="{{detail}}">
+  <!-- 生态文化园详情 -->
+  <view wx:if="{{type === 'garden'}}">
+    <image class="detail-image" src="{{detail.img}}" mode="widthFix" />
+    <view class="detail-content">
+      <view class="detail-header">
+        <view class="detail-name">{{detail.name}}</view>
+        <view class="detail-location">📍 {{detail.location}}</view>
+      </view>
+
+      <view class="detail-meta" wx:if="{{detail}}">
+        <view class="meta-item">
+          <view class="meta-icon">
+          <image src="/images/icons/culture/clock_regular_9CA3AF_16px.svg" mode="aspectFit" class="meta-icon-img" />
+        </view>
+          <view class="meta-content">
+            <view class="meta-label">最佳游览时间</view>
+            <view class="meta-value">{{detail.best_time}}</view>
+          </view>
+        </view>
+        <view class="meta-item" wx:if="{{detail.features}}">
+          <view class="meta-icon">
+          <image src="/images/icons/culture/tag_regular_0891B2_16px.svg" mode="aspectFit" class="meta-icon-img" />
+        </view>
+          <view class="meta-content">
+            <view class="meta-label">特色功能</view>
+            <view class="meta-value">
+              <text class="meta-features" wx:for="{{detail.features}}" wx:key="*this">{{item}}{{(index < detail.features.length - 1) ? ' · ' : ''}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-title">景点介绍</view>
+        <view class="section-content">{{detail.desc}}</view>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-title">文化价值</view>
+        <view class="section-content">{{detail.cultural_value}}</view>
+      </view>
+
+      <!-- 相关图片（如果有） -->
+      <view class="detail-images" wx:if="{{detail.images && detail.images.length > 0}}">
+        <view class="images-title">相关图片</view>
+        <view class="images-container">
+          <image
+            class="detail-image-item"
+            wx:for="{{detail.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            src="{{img}}"
+            mode="aspectFill"
+            data-src="{{img}}"
+            data-urls="{{detail.images}}"
+            bindtap="previewImage"
+          />
+        </view>
+      </view>
+
+      <!-- 人物介绍（如果有） -->
+      <view
+        class="characters-section"
+        wx:if="{{detail.characters && detail.characters.length > 0}}"
+      >
+        <view class="section-title">人物介绍</view>
+        <view class="characters-list">
+          <view class="character-item" wx:for="{{detail.characters}}" wx:key="index">
+            <image class="character-image" src="{{item.img}}" mode="aspectFill" />
+            <view class="character-content">
+              <view class="character-name">{{item.name}}</view>
+              <view class="character-basic">
+                <text class="character-info">{{item.lifespan}}</text>
+                <text class="character-info">{{item.nationality}}</text>
+                <text class="character-info">{{item.title}}</text>
+              </view>
+              <view class="character-detail" wx:if="{{item.representative_work}}">
+                <text class="detail-label">代表作：</text>
+                <text class="detail-content">{{item.representative_work}}</text>
+              </view>
+              <view class="character-quote" wx:if="{{item.quote}}">
+                <text class="quote-label">名言：</text>
+                <text class="quote-content">{{item.quote}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-tags" wx:if="{{detail.tags && detail.tags.length > 0}}">
+        <view class="tags-title">相关标签</view>
+        <view class="tags-container">
+          <view class="tag" wx:for="{{detail.tags}}" wx:key="*this">#{{item}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 校史详情 -->
+  <view wx:if="{{type === 'history'}}">
+    <view class="detail-content">
+      <view class="detail-header">
+        <view class="detail-title">{{detail.title}}</view>
+        <view class="detail-meta-info">
+          <view class="detail-year" wx:if="{{detail.year}}">{{detail.year}}年</view>
+          <view class="detail-period" wx:if="{{detail.period}}">{{detail.period}}</view>
+        </view>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-content">{{detail.content}}</view>
+      </view>
+
+      <view class="detail-significance" wx:if="{{detail.significance}}">
+        <view class="significance-icon">📌</view>
+        <view class="significance-content">
+          <view class="significance-title">历史意义</view>
+          <view class="significance-text">{{detail.significance}}</view>
+        </view>
+      </view>
+
+      <view class="detail-images" wx:if="{{detail.images && detail.images.length > 0}}">
+        <view class="images-title">相关图片</view>
+        <view class="images-container">
+          <image
+            class="detail-image-item"
+            wx:for="{{detail.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            src="{{img}}"
+            mode="aspectFill"
+            data-src="{{img}}"
+            data-urls="{{detail.images}}"
+            bindtap="previewImage"
+          />
+        </view>
+      </view>
+
+      <view class="detail-motto" wx:if="{{detail.motto}}">
+        <view class="motto-icon">📜</view>
+        <view class="motto-content">
+          <view class="motto-label">校训</view>
+          <view class="motto-text">{{detail.motto}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化特色详情 -->
+  <view wx:if="{{type === 'feature'}}">
+    <view class="detail-content">
+      <view class="detail-header feature-header">
+        <view class="feature-icon">{{detail.icon}}</view>
+        <view class="feature-title">{{detail.title}}</view>
+      </view>
+
+      <view class="detail-section">
+        <view class="section-title">核心理念</view>
+        <view class="section-content">{{detail.content}}</view>
+      </view>
+
+      <view class="detail-section" wx:if="{{detail.description}}">
+        <view class="section-title">详细说明</view>
+        <view class="section-content">{{detail.description}}</view>
+      </view>
+
+      <view class="detail-significance" wx:if="{{detail.significance}}">
+        <view class="significance-icon">💡</view>
+        <view class="significance-content">
+          <view class="significance-title">重要意义</view>
+          <view class="significance-text">{{detail.significance}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

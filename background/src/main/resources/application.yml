@@ -1,0 +1,57 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: campus-guide-backend
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campus_tour?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:Xu15271649560}
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+      file-size-threshold: 2KB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.campus.guide.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# JWT配置
+jwt:
+  # 生产环境务必通过环境变量 JWT_SECRET 覆盖
+  secret: ${JWT_SECRET:change-me-in-prod-please-change-me-in-prod}
+  expiration: 86400000 # 24小时，单位：毫秒
+
+# 文件上传配置
+file:
+  upload-path: ./images
+  access-path: /images/**
+  server-url: ${FILE_SERVER_URL:http://localhost:8080/api}
+
+# 微信小程序配置
+wechat:
+  appId: ${WECHAT_APPID:}
+  appSecret: ${WECHAT_SECRET:}
+
+# 管理员接口开关（为空表示禁用）。用于预约状态审核等后台操作。
+admin:
+  key: ${ADMIN_KEY:}
+
+

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.guide.mapper.CultureSpotMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.guide.entity.CultureSpot">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="location" property="location"/>
+        <result column="image" property="image"/>
+        <result column="images" property="images"/>
+        <result column="tags" property="tags"/>
+        <result column="cultural_value" property="culturalValue"/>
+        <result column="best_time" property="bestTime"/>
+        <result column="features" property="features"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO culture_spot (name, description, location, image, images, tags, cultural_value, best_time, features)
+        VALUES (#{name}, #{description}, #{location}, #{image}, #{images}, #{tags}, #{culturalValue}, #{bestTime}, #{features})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM culture_spot WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM culture_spot ORDER BY id
+    </select>
+
+    <update id="update">
+        UPDATE culture_spot
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="culturalValue != null">cultural_value = #{culturalValue},</if>
+            <if test="bestTime != null">best_time = #{bestTime},</if>
+            <if test="features != null">features = #{features}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM culture_spot WHERE id = #{id}
+    </delete>
+
+</mapper>
+

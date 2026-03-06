@@ -1,0 +1,129 @@
+# 校园导览2
+
+本仓库包含：
+
+- `静态项目/`：微信小程序前端（原生小程序）
+- `background/`：后端服务（Spring Boot 3 + MyBatis + MySQL）
+
+## 目录结构
+
+- `静态项目/`
+  - 小程序源码与资源（页面、分包、`utils/api.js` 等）
+- `background/`
+  - Java 后端源码、数据库脚本、启动脚本
+- `test_booking.json`
+  - 测试数据（如有使用）
+
+## 环境要求
+
+- 前端：微信开发者工具（建议最新稳定版）
+- 后端：
+  - JDK 17+
+  - Maven 3.6+
+  - MySQL 8.0+
+
+## 快速开始（后端）
+
+后端默认：
+
+- 端口：`8080`
+- Context Path：`/api`
+- 例：接口地址 `http://localhost:8080/api/points/rewards`
+
+### 1) 初始化数据库
+
+- 创建数据库：`campus_tour`
+- 建表脚本：`background/src/main/resources/db/campus_tour_fixed.sql`（包含17张表）
+
+你也可以使用仓库提供的脚本（Windows）：
+
+- `background/init_database.bat`
+
+### 2) 配置环境变量（推荐）
+
+后端 `background/src/main/resources/application.yml` 使用环境变量读取敏感配置：
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `WECHAT_APPID`
+- `WECHAT_SECRET`
+- `JWT_SECRET`（生产环境务必设置）
+
+仓库提供：
+
+- `background/.env.example`
+
+你可以复制为 `.env` 后再启动（`start.bat` 会尝试加载 `.env`）：
+
+- `background/.env`
+
+### 3) 启动后端
+
+方式一（推荐）：
+
+- 双击：`background/start.bat`
+
+方式二：
+
+- 在 `background/` 目录执行：
+  - `mvn spring-boot:run`
+
+启动成功后，访问：
+
+- `http://localhost:8080/api/points/rewards`
+
+### 4) 静态资源 / 图片访问
+
+后端文件上传默认保存到：
+
+- `background/images/`（配置为 `file.upload-path: ./images`）
+
+并通过 Spring ResourceHandler 暴露：
+
+- 访问路径：`/api/images/**`
+- 例：`http://localhost:8080/api/images/<filename>`
+
+## 快速开始（前端：微信小程序）
+
+### 1) 导入项目
+
+在微信开发者工具：
+
+- 选择“导入项目”
+- 选择目录：`校园导览2/静态项目`
+
+### 2) 配置后端 Base URL
+
+前端请求基于：`静态项目/utils/api_config.js`
+
+- `DEV_API_BASE_URL` 默认是 `http://localhost:8080/api`
+
+注意：真机调试时 `localhost` 指向手机本机，需要改成你电脑局域网 IP，例如：
+
+- `http://192.168.1.100:8080/api`
+
+### 3) 微信开发者工具建议
+
+- 详情 -> 本地设置
+  - 勾选“不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书”（联调阶段）
+
+## 接口文档
+
+- 详见：`接口文档.md`
+
+## 鉴权与登录（重要）
+
+- 登录接口返回 `token`（JWT）与 `userId`
+- 前端 `utils/api.js` 会自动在请求头注入：
+  - `Authorization: Bearer <token>`（若本地有 token）
+  - `userId: <userId>`（若本地有 userId）
+
+后端也实现了兼容逻辑：
+
+- 若仅传 `Authorization: Bearer <token>`
+- 服务端会解析 token，并在服务端链路中“注入”为 `userId` 请求头供 Controller 使用
+
+## 文档维护说明
+
+本仓库历史上在 `静态项目/API接口文档.md` 和 `background/README.md` 均存在接口说明；本次在仓库根目录提供统一版本（以当前代码为准）。

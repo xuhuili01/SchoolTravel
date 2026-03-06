@@ -1,0 +1,388 @@
+/* pages/profile/likes/likes.wxss */
+.likes-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+  padding: 20rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  text-align: center;
+  padding: 40rpx 0;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(8, 145, 178, 0.3);
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 内容列表 */
+.content-list {
+  padding-bottom: 40rpx;
+  height: calc(100vh - 200rpx);
+  box-sizing: border-box;
+}
+
+.content-item {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 5rpx 20rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.content-item:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 内容头部 */
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.user-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 2rpx solid #ecfeff;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 28rpx;
+  color: #111827;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.post-time {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.like-status {
+  text-align: right;
+}
+
+.like-icon {
+  display: block;
+  font-size: 24rpx;
+  margin-bottom: 4rpx;
+  text-align: center;
+}
+
+.like-time {
+  display: block;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 内容主体 */
+.item-content {
+  margin-bottom: 20rpx;
+  cursor: pointer;
+}
+
+.content-text {
+  display: block;
+  font-size: 30rpx;
+  color: #111827;
+  line-height: 44rpx;
+  margin-bottom: 20rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content-images {
+  margin-top: 20rpx;
+}
+
+.content-image {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+  object-fit: cover;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10rpx;
+  position: relative;
+}
+
+.grid-image {
+  width: 100%;
+  height: 150rpx;
+  border-radius: 12rpx;
+  object-fit: cover;
+}
+
+.more-images {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: rgba(8, 145, 178, 0.9);
+  color: #ffffff;
+  padding: 8rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+/* 内容底部 */
+.item-footer {
+  border-top: 1rpx solid #e5e7eb;
+  padding-top: 20rpx;
+  margin-top: 20rpx;
+}
+
+.interaction-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #4b5563;
+}
+
+.stat-icon {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+.stat-number {
+  font-weight: 500;
+}
+
+.item-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s,
+    height 0.6s;
+}
+
+.action-btn:active::after {
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.unlike-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  color: #ffffff;
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #ffffff;
+}
+
+.btn-icon {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+.btn-text {
+  font-weight: 500;
+  text-align: center;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.5;
+}
+
+.empty-title {
+  display: block;
+  font-size: 36rpx;
+  color: #111827;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #9ca3af;
+  margin-bottom: 60rpx;
+}
+
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 30rpx 50rpx;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 10rpx 30rpx rgba(8, 145, 178, 0.3);
+  transition: all 0.3s ease;
+}
+
+.explore-btn:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 15rpx 40rpx rgba(8, 145, 178, 0.4);
+}
+
+/* 底部提示 */
+.bottom-tips {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item-actions {
+    flex-direction: column;
+  }
+}
+
+/* 滚动条美化 */
+.content-list::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.content-list::-webkit-scrollbar-track {
+  background: #ecfeff;
+  border-radius: 3rpx;
+}
+
+.content-list::-webkit-scrollbar-thumb {
+  background: #0891b2;
+  border-radius: 3rpx;
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-item {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.content-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.content-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.content-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.content-item:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.content-item:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.like-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin: 0 auto 4rpx;
+}
+
+.stat-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.stat-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.empty-icon image {
+  width: 96rpx;
+  height: 96rpx;
+}

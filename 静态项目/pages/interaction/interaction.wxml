@@ -1,0 +1,202 @@
+<!--pages/interaction/interaction.wxml-->
+<view class="interaction-container">
+  <!-- 顶部导航 -->
+  <view class="top-nav">
+    <text class="nav-title">互动体验</text>
+    <view class="nav-actions">
+      <button class="publish-btn" bindtap="toPublish">发布</button>
+    </view>
+  </view>
+
+  <!-- 内容分类标签 -->
+  <view class="content-tabs">
+    <scroll-view scroll-x="true" class="tabs-scroll">
+      <view class="tab-item {{currentTab == 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0"
+        >全部</view
+      >
+      <view class="tab-item {{currentTab == 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1"
+        >图文</view
+      >
+      <view class="tab-item {{currentTab == 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2"
+        >视频</view
+      >
+      <view class="tab-item {{currentTab == 3 ? 'active' : ''}}" bindtap="switchTab" data-index="3"
+        >问答</view
+      >
+    </scroll-view>
+  </view>
+
+  <!-- 内容列表 -->
+  <scroll-view scroll-y="true" class="content-list">
+    <!-- 空状态提示 -->
+    <view class="empty-state" wx:if="{{contentList.length === 0 && !loading}}">
+      <image class="empty-icon" src="/images/xiaohui.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无内容</text>
+      <text class="empty-subtext">成为第一个发布内容的人吧！</text>
+      <button class="empty-btn" bindtap="toPublish">去发布</button>
+    </view>
+
+    <view wx:for="{{contentList}}" wx:key="id" class="content-item" bindtap="toDetail" data-id="{{item.id}}">
+      <view class="item-header">
+        <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="user-name">{{item.username}}</text>
+          <text class="publish-time">{{item.time}}</text>
+        </view>
+        <view class="item-actions">
+          <view
+            class="action-btn {{item.isLiked ? 'liked' : ''}}"
+            catchtap="likeContent"
+            data-id="{{item.id}}"
+            hover-class="none"
+            data-type="like"
+          >
+            <image class="action-icon" src="/images/icons/interaction/{{item.isLiked ? 'heart_fill_EF4444' : 'heart_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">{{item.likes}}</text>
+          </view>
+          <view
+            class="action-btn {{item.isBookmarked ? 'bookmarked' : ''}}"
+            catchtap="bookmarkContent"
+            data-id="{{item.id}}"
+            hover-class="none"
+            data-type="bookmark"
+          >
+            <image class="action-icon" src="/images/icons/interaction/{{item.isBookmarked ? 'star_fill_F59E0B' : 'star_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">{{item.bookmarkCount || 0}}</text>
+          </view>
+          <view
+            class="action-btn"
+            catchtap="shareContent"
+            data-id="{{item.id}}"
+            hover-class="none"
+            data-type="share"
+          >
+            <image class="action-icon" src="/images/icons/interaction/share-fat_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="item-content">
+        <text class="content-title" wx:if="{{item.title}}">{{item.title}}</text>
+        <text class="content-text">{{item.content}}</text>
+        <view class="content-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="index"
+            src="{{img}}"
+            mode="aspectFill"
+            class="content-image"
+            bindtap="previewImage"
+            data-index="{{index}}"
+            data-urls="{{item.images}}"
+          ></image>
+        </view>
+        <video wx:if="{{item.videos && item.videos.length > 0}}" src="{{item.videos[0]}}" class="content-video" controls></video>
+      </view>
+
+      <view class="item-footer">
+        <view class="comment-count" catchtap="viewComments" data-id="{{item.id}}">
+          <image class="comment-icon" src="/images/icons/interaction/chat-circle_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+          <text>{{item.comments}}条评论</text>
+        </view>
+        <text class="view-count">浏览{{item.views}}</text>
+      </view>
+
+      <view class="comment-section" wx:if="{{item.showComments}}">
+        <view wx:for="{{item.commentList}}" wx:for-item="comment" wx:key="id" class="comment-item">
+          <view class="comment-header">
+            <text class="comment-user">{{comment.username}}</text>
+            <text class="comment-time">{{comment.formattedTime || ''}}</text>
+          </view>
+          <view class="comment-content">{{comment.content}}</view>
+          <view class="comment-actions">
+            <view
+              class="action-item"
+              bindtap="likeComment"
+              data-content-id="{{item.id}}"
+              data-comment-id="{{comment.id}}"
+            >
+              <image class="action-icon" src="/images/icons/interaction/{{comment.isLiked ? 'heart_fill_EF4444' : 'heart_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+              <text class="action-text">{{comment.likes}}</text>
+            </view>
+            <view
+              class="action-item"
+              bindtap="replyComment"
+              data-content-id="{{item.id}}"
+              data-comment-id="{{comment.id}}"
+              data-username="{{comment.username}}"
+            >
+              <image class="action-icon" src="/images/icons/interaction/chat-circle_reply_regular_0891B2_20px.svg" mode="aspectFit"></image>
+              <text class="action-text">回复</text>
+            </view>
+          </view>
+
+          <!-- 评论回复 -->
+          <view class="comment-replies" wx:if="{{comment.replies && comment.replies.length > 0}}">
+            <view wx:for="{{comment.replies}}" wx:for-item="reply" wx:key="id" class="reply-item">
+              <text class="reply-user">{{reply.username}}</text>
+              <text class="reply-to">@{{reply.replyTo}}</text>
+              <text class="reply-content">{{reply.content}}</text>
+              <text class="reply-time">{{reply.formattedTime || ''}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 加载更多评论 -->
+        <view class="load-more-comments" wx:if="{{item.hasMoreComments || item.isLoadingComments}}">
+          <view class="load-more-btn" wx:if="{{!item.isLoadingComments && item.hasMoreComments}}" bindtap="loadMoreComments" data-id="{{item.id}}">
+            <text class="load-more-text">加载更多评论</text>
+          </view>
+          <view class="loading-more" wx:if="{{item.isLoadingComments}}">
+            <text class="loading-text">加载中...</text>
+          </view>
+        </view>
+
+        <view class="comment-input" wx:if="{{!item.replyingTo}}">
+          <input
+            type="text"
+            placeholder="写下你的评论..."
+            class="input-text"
+            bindinput="onCommentInput"
+            data-id="{{item.id}}"
+          />
+          <button class="send-btn" bindtap="sendComment" data-id="{{item.id}}">发送</button>
+        </view>
+        <!-- 回复输入框 -->
+        <view class="reply-input" wx:if="{{item.replyingTo}}">
+          <text class="reply-to-label">回复 @{{item.replyingTo}}:</text>
+          <input
+            type="text"
+            placeholder="写下你的回复..."
+            class="input-text"
+            bindinput="onCommentInput"
+            data-id="{{item.id}}"
+          />
+          <view class="reply-actions">
+            <button class="cancel-btn" bindtap="cancelReply" data-id="{{item.id}}">取消</button>
+            <button
+              class="send-btn"
+              bindtap="sendReply"
+              data-id="{{item.id}}"
+              data-comment-id="{{item.replyingToCommentId}}"
+            >
+              发送回复
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 - 一次性显示所有帖子，翻到底显示没有更多 -->
+    <view class="no-more" wx:if="{{contentList.length > 0}}">
+      <text>没有更多内容了</text>
+    </view>
+  </scroll-view>
+
+  <!-- 悬浮积分按钮 -->
+  <navigator url="/package-home/pages/interaction/points/points" class="floating-button">
+    <image src="/images/notes.png" class="button-icon"></image>
+    <text class="button-text">积分</text>
+  </navigator>
+</view>

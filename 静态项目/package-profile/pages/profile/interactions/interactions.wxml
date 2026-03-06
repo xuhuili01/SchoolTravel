@@ -1,0 +1,148 @@
+<!--pages/profile/interactions/interactions.wxml-->
+<view class="interactions-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的互动</text>
+    <text class="page-subtitle">查看您的所有互动记录</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <view class="stat-icon likes">
+        <image class="stat-icon-img" src="/images/icons/interaction/heart_fill_EF4444_24px.svg" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <text class="stat-number">{{interactionStats.likes}}</text>
+        <text class="stat-label">点赞</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon bookmarks">
+        <image class="stat-icon-img" src="/images/icons/interaction/star_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <text class="stat-number">{{interactionStats.bookmarks}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon comments">
+        <image class="stat-icon-img" src="/images/icons/interaction/chat-circle_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <text class="stat-number">{{interactionStats.comments}}</text>
+        <text class="stat-label">评论</text>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon shares">
+        <image class="stat-icon-img" src="/images/icons/interaction/export_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <text class="stat-number">{{interactionStats.shares}}</text>
+        <text class="stat-label">分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 互动时间轴 -->
+  <view class="timeline-section">
+    <view class="timeline-header">
+      <text class="timeline-title">互动时间轴</text>
+      <picker mode="date" fields="month" bindchange="onDateChange" value="{{selectedDate}}">
+        <view class="date-picker">
+          <text class="date-text">{{selectedDate}}</text>
+          <text class="date-icon">📅</text>
+        </view>
+      </picker>
+    </view>
+
+    <scroll-view
+      class="timeline-container"
+      wx:if="{{interactionTimeline.length > 0}}"
+      scroll-y="true"
+      bindscrolltolower="loadMoreInteractions"
+    >
+      <block wx:for="{{interactionTimeline}}" wx:key="id">
+        <view class="timeline-item">
+          <view class="timeline-marker">
+            <view class="timeline-dot" style="background-color: {{item.color}};"></view>
+            <view class="timeline-line" wx:if="{{index < interactionTimeline.length - 1}}"></view>
+          </view>
+          <view class="timeline-content">
+            <view class="timeline-header">
+              <text class="timeline-type">{{item.type}}</text>
+              <text class="timeline-time">{{item.time}}</text>
+            </view>
+            <view class="timeline-body">
+              <text class="timeline-title">{{item.title}}</text>
+              <text class="timeline-desc">{{item.description}}</text>
+              <view class="timeline-preview" wx:if="{{item.preview}}">
+                <image class="preview-image" src="{{item.preview}}" mode="aspectFill"></image>
+                <text class="preview-text">{{item.previewText}}</text>
+              </view>
+            </view>
+            <view class="timeline-footer">
+              <button class="action-btn view-btn" bindtap="viewDetail" data-id="{{item.id}}">
+                <image class="btn-icon" src="/images/icons/interaction/eye_regular_9CA3AF_20px.svg" mode="aspectFit"></image>
+                <text class="btn-text">查看</text>
+              </button>
+              <button
+                class="action-btn undo-btn"
+                bindtap="undoInteraction"
+                data-id="{{item.id}}"
+                data-type="{{item.actionType}}"
+              >
+                <text class="btn-icon">↩️</text>
+                <text class="btn-text">撤销</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </block>
+      <!-- 底部提示 -->
+      <view class="bottom-tips" wx:if="{{interactionTimeline.length > 0}}">
+        <text class="tips-text">{{hasMore ? '加载更多...' : '已显示全部互动记录'}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 空状态 -->
+    <view class="empty-timeline" wx:else>
+      <view class="empty-icon">
+        <text>📭</text>
+      </view>
+      <text class="empty-title">暂无互动记录</text>
+      <text class="empty-desc">去校园里发现更多精彩内容吧</text>
+      <button class="explore-btn" bindtap="goToDiscovery">
+        <text class="btn-icon">🚀</text>
+        <text class="btn-text">开始探索</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="quick-actions-title">快速操作</view>
+    <view class="quick-actions-grid">
+      <view class="quick-action-item" bindtap="goToLikes">
+        <view class="quick-action-icon likes-icon">
+          <image src="/images/icons/interaction/heart_fill_EF4444_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="quick-action-text">我的点赞</text>
+      </view>
+      <view class="quick-action-item" bindtap="goToBookmarks">
+        <view class="quick-action-icon bookmarks-icon">
+          <image src="/images/icons/interaction/star_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="quick-action-text">我的收藏</text>
+      </view>
+      <view class="quick-action-item" bindtap="clearAllInteractions">
+        <view class="quick-action-icon clear-icon">
+          <text>🗑️</text>
+        </view>
+        <text class="quick-action-text">清空记录</text>
+      </view>
+    </view>
+  </view>
+</view>

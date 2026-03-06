@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "文脉寻踪",
+  "usingComponents": {
+    "mp-dialog": "weui-miniprogram/dialog/dialog"
+  }
+}

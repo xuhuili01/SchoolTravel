@@ -1,0 +1,887 @@
+/* pages/booking/booking.wxss */
+.booking-container {
+  padding: 20rpx;
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 50%, #ecfeff 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 顶部标题 - 优化设计 */
+.booking-header {
+  text-align: center;
+  padding: 50rpx 0;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(8, 145, 178, 0.3);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.header-title {
+  font-size: 42rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 15rpx;
+  letter-spacing: 1rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+  display: block;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+/* 预约表单 - 优化设计 */
+.booking-form {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.booking-form:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.12);
+}
+
+.form-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #0891b2 0%, #06b6d4 100%);
+  border-radius: 4rpx;
+  margin-right: 15rpx;
+}
+
+/* 日期选择器 */
+.date-picker {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 25rpx;
+  border-radius: 15rpx;
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  transition: all 0.3s ease;
+}
+
+.date-picker:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(8, 145, 178, 0.2);
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 时间段选择 */
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.time-slot {
+  width: 150rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 20rpx 10rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2rpx solid rgba(8, 145, 178, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.time-slot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.time-slot:hover::before {
+  opacity: 1;
+}
+
+.time-slot.selected {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #ffffff;
+  border-color: #0891b2;
+  transform: scale(1.05);
+  box-shadow: 0 6rpx 20rpx rgba(8, 145, 178, 0.3);
+}
+
+.time-slot:not(.selected):hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.slot-time {
+  font-size: 26rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.slot-quota {
+  font-size: 20rpx;
+  color: #666666;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.slot-full {
+  font-size: 20rpx;
+  color: #ff6b6b;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.time-slot.selected .slot-quota,
+.time-slot.selected .slot-full {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 人数选择器 */
+.people-selector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30rpx;
+}
+
+.people-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.people-btn:not(:disabled):active {
+  transform: scale(0.9);
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #ffffff;
+}
+
+.people-btn:disabled {
+  background-color: #e0e0e0;
+  color: #999999;
+  opacity: 0.6;
+}
+
+.people-count {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+/* 输入框样式 */
+.form-input {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 30rpx 25rpx;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  color: #333333;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  transition: all 0.3s ease;
+  line-height: 1.8;
+  min-height: 88rpx;
+  height: auto;
+}
+
+/* placeholder样式 */
+.form-input::-webkit-input-placeholder {
+  color: #999999;
+  line-height: 1.8;
+}
+
+.form-input::-moz-placeholder {
+  color: #999999;
+  line-height: 1.8;
+}
+
+.form-input:-ms-input-placeholder {
+  color: #999999;
+  line-height: 1.8;
+}
+
+.form-input::placeholder {
+  color: #999999;
+  line-height: 1.8;
+}
+
+.form-input:focus {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 4rpx rgba(8, 145, 178, 0.1);
+  background-color: #ffffff;
+}
+
+.form-textarea {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 25rpx;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  color: #333333;
+  width: 100%;
+  height: 150rpx;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  transition: all 0.3s ease;
+  line-height: 1.4;
+}
+
+.form-textarea:focus {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 4rpx rgba(8, 145, 178, 0.1);
+  background-color: #ffffff;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 25rpx;
+  border-radius: 15rpx;
+  border: none;
+  margin-top: 20rpx;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 6rpx 20rpx rgba(8, 145, 178, 0.3);
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.submit-btn:active::before {
+  left: 100%;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(8, 145, 178, 0.4);
+}
+
+.submit-btn:disabled {
+  background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
+  box-shadow: none;
+  transform: none;
+}
+
+/* 预约统计 */
+.booking-stats {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(8, 145, 178, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-stats::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: shimmer 4s infinite;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.9;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 预约记录 */
+.booking-records {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.records-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.records-sync-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.records-scroll {
+  max-height: 400rpx;
+}
+
+.record-item {
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+  border-radius: 15rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid rgba(8, 145, 178, 0.1);
+  transition: all 0.3s ease;
+}
+
+.record-item:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.record-item:last-child {
+  margin-bottom: 0;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.record-date {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.record-status {
+  font-size: 24rpx;
+  font-weight: bold;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  color: white;
+}
+
+.status-completed {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  color: white;
+}
+
+.status-canceled {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  color: white;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  gap: 10rpx;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666666;
+  min-width: 80rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.record-actions {
+  display: flex;
+  gap: 15rpx;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 12rpx 25rpx;
+  border-radius: 20rpx;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+  color: #333333;
+}
+
+.view-btn:active {
+  background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  color: white;
+}
+
+.cancel-btn:active {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+}
+
+.certificate-btn {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: white;
+}
+
+.certificate-btn:active {
+  background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+}
+
+.no-records {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+/* 预约规则 */
+.booking-rules {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.rules-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.rules-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 15rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  transition: all 0.3s ease;
+}
+
+.rule-item:hover {
+  transform: translateX(5rpx);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.rule-icon {
+  font-size: 30rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.rule-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 40rpx;
+  flex: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .time-slots {
+    gap: 15rpx;
+  }
+
+  .time-slot {
+    width: 130rpx;
+    padding: 15rpx 5rpx;
+  }
+
+  .slot-time {
+    font-size: 24rpx;
+  }
+
+  .slot-quota,
+  .slot-full {
+    font-size: 18rpx;
+  }
+
+  .stats-container {
+    flex-wrap: wrap;
+    gap: 20rpx;
+  }
+
+  .stat-item {
+    min-width: 80rpx;
+  }
+}
+
+/* 加载动画 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #0891b2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 骨架屏加载效果 */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-text {
+  height: 24rpx;
+  margin-bottom: 10rpx;
+  border-radius: 4rpx;
+}
+
+.skeleton-button {
+  height: 60rpx;
+  border-radius: 15rpx;
+}
+
+/* 错误提示 */
+.error-message {
+  color: #ef4444;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+  display: block;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 10rpx 15rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #ef4444;
+}
+
+/* 成功提示 */
+.success-message {
+  color: #10b981;
+  font-size: 24rpx;
+  margin-top: 10rpx;
+  display: block;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 10rpx 15rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #10b981;
+}
+
+/* 浮动操作按钮 */
+.floating-btn {
+  position: fixed;
+  bottom: 30rpx;
+  right: 30rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(8, 145, 178, 0.4);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.floating-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 20rpx rgba(8, 145, 178, 0.5);
+}
+
+/* 微交互效果 */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s,
+    height 0.6s;
+}
+
+.ripple:active::before {
+  width: 300rpx;
+  height: 300rpx;
+}
+
+/* 淡入动画 */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滑入动画 */
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* 脉冲动画 */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 悬浮效果 */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5rpx);
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 焦点效果 */
+.focus-glow:focus {
+  box-shadow: 0 0 0 4rpx rgba(8, 145, 178, 0.3);
+  outline: none;
+}
+
+/* 优化滚动体验 */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 优化触摸体验 */
+.touch-optimized {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 返回首页按钮样式 */
+.back-to-home {
+  padding: 30rpx;
+  margin-top: 20rpx;
+}
+
+.back-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: white;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(8, 145, 178, 0.3);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.back-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 20rpx rgba(8, 145, 178, 0.4);
+}
+
+.back-btn::before {
+  content: '←';
+  margin-right: 10rpx;
+  font-size: 36rpx;
+}
+
+/* Phosphor Icons 图标样式 */
+.rule-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}

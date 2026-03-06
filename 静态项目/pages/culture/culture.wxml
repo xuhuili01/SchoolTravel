@@ -1,0 +1,387 @@
+<!--pages/culture/culture.wxml-->
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view
+      class="tab-item {{currentTab === index ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-container">
+    <view class="search-box">
+      <input
+        class="search-input"
+        placeholder="搜索文化内容..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+      <image class="search-icon" src="/images/search_icon.png"></image>
+      <view class="clear-btn" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</view>
+    </view>
+  </view>
+
+  <!-- 标签筛选（仅生态文化园显示） -->
+  <view class="tags-section" wx:if="{{currentTab === 0}}">
+    <view class="tags-header">
+      <view class="tags-title">筛选标签：</view>
+      <view class="header-right">
+        <view class="reset-btn" bindtap="resetFilters" wx:if="{{selectedTags.length > 0}}"
+          >重置</view
+        >
+        <view class="dropdown-btn" bindtap="toggleDropdown">
+          <text class="dropdown-text">{{isDropdownOpen ? '收起' : '展开'}}</text>
+          <image class="dropdown-icon" src="/images/icons/culture/{{isDropdownOpen ? 'caret-up' : 'caret-down'}}_regular_9CA3AF_16px.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+    <view class="tags-wrapper {{isDropdownOpen ? 'expanded' : ''}}">
+      <view class="tags-container {{isDropdownOpen ? 'expanded' : ''}}">
+        <view
+          class="tag-item {{tagSelected['学术'] ? 'active' : ''}}"
+          data-tag="学术"
+          bindtap="toggleTag"
+          >学术</view
+        >
+        <view
+          class="tag-item {{tagSelected['休闲'] ? 'active' : ''}}"
+          data-tag="休闲"
+          bindtap="toggleTag"
+          >休闲</view
+        >
+        <view
+          class="tag-item {{tagSelected['雕塑'] ? 'active' : ''}}"
+          data-tag="雕塑"
+          bindtap="toggleTag"
+          >雕塑</view
+        >
+        <view
+          class="tag-item {{tagSelected['树林'] ? 'active' : ''}}"
+          data-tag="树林"
+          bindtap="toggleTag"
+          >树林</view
+        >
+        <view
+          class="tag-item {{tagSelected['文化'] ? 'active' : ''}}"
+          data-tag="文化"
+          bindtap="toggleTag"
+          >文化</view
+        >
+        <view
+          class="tag-item {{tagSelected['历史'] ? 'active' : ''}}"
+          data-tag="历史"
+          bindtap="toggleTag"
+          >历史</view
+        >
+        <view
+          class="tag-item {{tagSelected['水系'] ? 'active' : ''}}"
+          data-tag="水系"
+          bindtap="toggleTag"
+          >水系</view
+        >
+        <view
+          class="tag-item {{tagSelected['自然'] ? 'active' : ''}}"
+          data-tag="自然"
+          bindtap="toggleTag"
+          >自然</view
+        >
+        <view
+          class="tag-item {{tagSelected['教育'] ? 'active' : ''}}"
+          data-tag="教育"
+          bindtap="toggleTag"
+          >教育</view
+        >
+        <view
+          class="tag-item {{tagSelected['科技'] ? 'active' : ''}}"
+          data-tag="科技"
+          bindtap="toggleTag"
+          >科技</view
+        >
+        <view
+          class="tag-item {{tagSelected['展馆'] ? 'active' : ''}}"
+          data-tag="展馆"
+          bindtap="toggleTag"
+          >展馆</view
+        >
+        <view
+          class="tag-item {{tagSelected['樱花'] ? 'active' : ''}}"
+          data-tag="樱花"
+          bindtap="toggleTag"
+          >樱花</view
+        >
+        <view
+          class="tag-item {{tagSelected['桥梁'] ? 'active' : ''}}"
+          data-tag="桥梁"
+          bindtap="toggleTag"
+          >桥梁</view
+        >
+        <view
+          class="tag-item {{tagSelected['经济学'] ? 'active' : ''}}"
+          data-tag="经济学"
+          bindtap="toggleTag"
+          >经济学</view
+        >
+        <view
+          class="tag-item {{tagSelected['春季'] ? 'active' : ''}}"
+          data-tag="春季"
+          bindtap="toggleTag"
+          >春季</view
+        >
+        <view
+          class="tag-item {{tagSelected['晨读'] ? 'active' : ''}}"
+          data-tag="晨读"
+          bindtap="toggleTag"
+          >晨读</view
+        >
+        <view
+          class="tag-item {{tagSelected['标志性建筑'] ? 'active' : ''}}"
+          data-tag="标志性建筑"
+          bindtap="toggleTag"
+          >标志性建筑</view
+        >
+        <view
+          class="tag-item {{tagSelected['科普'] ? 'active' : ''}}"
+          data-tag="科普"
+          bindtap="toggleTag"
+          >科普</view
+        >
+        <view
+          class="tag-item {{tagSelected['儒家'] ? 'active' : ''}}"
+          data-tag="儒家"
+          bindtap="toggleTag"
+          >儒家</view
+        >
+        <view
+          class="tag-item {{tagSelected['地标'] ? 'active' : ''}}"
+          data-tag="地标"
+          bindtap="toggleTag"
+          >地标</view
+        >
+        <view
+          class="tag-item {{tagSelected['校友'] ? 'active' : ''}}"
+          data-tag="校友"
+          bindtap="toggleTag"
+          >校友</view
+        >
+        <view
+          class="tag-item {{tagSelected['纪念'] ? 'active' : ''}}"
+          data-tag="纪念"
+          bindtap="toggleTag"
+          >纪念</view
+        >
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{isSearching}}">
+    <view class="search-header">
+      <text class="search-count">找到 {{searchResults.length}} 个结果</text>
+      <text class="search-keyword">关键词："{{searchKeyword}}"</text>
+    </view>
+
+    <!-- 搜索结果内容 -->
+    <view class="result-content">
+      <view wx:if="{{currentTab === 0}}">
+        <view
+          class="garden-item"
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="garden"
+          bindtap="goToDetail"
+        >
+          <image class="garden-image" src="{{item.img}}" mode="aspectFill" />
+          <view class="garden-content">
+            <view class="garden-name">{{item.name}}</view>
+            <view class="garden-desc">{{item.desc}}</view>
+            <view class="garden-location">📍 {{item.location}}</view>
+            <view class="garden-tags">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="*this">#{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{currentTab === 1}}">
+        <view
+          class="history-item"
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="history"
+          bindtap="goToDetail"
+        >
+          <view class="history-header">
+            <view class="history-title">{{item.title}}</view>
+            <view
+              class="history-year"
+              wx:if="{{item.year !== null && item.year !== undefined && item.year !== '' && item.year !== 0}}"
+              >{{item.year}}年</view
+            >
+            <view class="history-year" wx:else>至今</view>
+          </view>
+          <view class="history-content">{{item.content}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{currentTab === 2}}">
+        <view
+          class="feature-item"
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="feature"
+          bindtap="goToDetail"
+        >
+          <view class="feature-icon">{{item.icon}}</view>
+          <view class="feature-content">
+            <view class="feature-title">{{item.title}}</view>
+            <view class="feature-desc">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 正常内容显示 -->
+  <view class="content" wx:if="{{!isSearching}}">
+    <!-- 生态文化园 -->
+    <view wx:if="{{currentTab === 0}}">
+      <view class="section-title">
+        <image class="section-icon" src="/images/icons/culture/tree_fill_10B981_32px.svg" mode="aspectFit"></image> 生态文化园
+      </view>
+      <view class="section-desc">探索校园生态文化，感受自然与人文的和谐统一</view>
+
+      <view class="garden-list">
+        <view
+          class="garden-item"
+          wx:for="{{filteredData}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="garden"
+          bindtap="goToDetail"
+        >
+          <image class="garden-image" src="{{item.img}}" mode="aspectFill" />
+          <view class="garden-content">
+            <view class="garden-name">{{item.name}}</view>
+            <view class="garden-desc">{{item.desc}}</view>
+            <view class="garden-location">
+            <image class="location-icon" src="/images/icons/culture/map-pin_fill_F97316_16px.svg" mode="aspectFit"></image> {{item.location}}
+          </view>
+            <view class="garden-meta">
+              <view class="meta-item">
+                <image class="meta-icon" src="/images/icons/culture/clock_regular_9CA3AF_16px.svg" mode="widthFix"></image>
+                <text class="meta-text">{{item.best_time}}</text>
+              </view>
+            </view>
+            <view class="garden-tags">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="*this">#{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 校史知识库 -->
+    <view wx:if="{{currentTab === 1}}">
+      <view class="section-title">
+        <image class="section-icon" src="/images/icons/culture/book-open_fill_3B82F6_32px.svg" mode="aspectFit"></image> 校史知识库
+      </view>
+      <view class="section-desc">了解学校发展历程，传承校园文化精神</view>
+
+      <view class="history-list">
+        <view
+          class="history-item"
+          wx:for="{{filteredData}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="history"
+          bindtap="goToDetail"
+        >
+          <view class="history-header">
+            <view class="history-title">{{item.title}}</view>
+            <view
+              class="history-year"
+              wx:if="{{item.year !== null && item.year !== undefined && item.year !== '' && item.year !== 0}}"
+              >{{item.year}}年</view
+            >
+            <view class="history-year" wx:else>至今</view>
+          </view>
+          <view class="history-period" wx:if="{{item.period}}">{{item.period}}</view>
+          <view class="history-content">{{item.content}}</view>
+          <view class="history-significance" wx:if="{{item.significance}}">
+            <image class="significance-icon" src="/images/icons/culture/push-pin_fill_F97316_16px.svg" mode="aspectFit"></image> {{item.significance}}
+          </view>
+          <view class="history-images" wx:if="{{item.images && item.images.length > 0}}">
+            <image
+              class="history-image"
+              wx:for="{{item.images}}"
+              wx:for-item="img"
+              wx:key="*this"
+              src="{{img}}"
+              mode="aspectFill"
+              data-src="{{img}}"
+              data-urls="{{item.images}}"
+              bindtap="previewImage"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 文化特色 -->
+    <view wx:if="{{currentTab === 2}}">
+      <view class="section-title">
+        <image class="section-icon" src="/images/icons/culture/sparkle_fill_F59E0B_32px.svg" mode="aspectFit"></image> 文化特色
+      </view>
+      <view class="section-desc">传承优秀文化，弘扬时代精神</view>
+
+      <view class="features-list">
+        <view
+          class="feature-item"
+          wx:for="{{filteredData}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="feature"
+          bindtap="goToDetail"
+        >
+          <view class="feature-icon">{{item.icon}}</view>
+          <view class="feature-content">
+            <view class="feature-title">{{item.title}}</view>
+            <view class="feature-desc">{{item.content}}</view>
+            <view class="feature-description" wx:if="{{item.description}}">
+              {{item.description}}
+            </view>
+            <view class="feature-significance" wx:if="{{item.significance}}">
+              <image class="significance-icon" src="/images/icons/culture/lightbulb_regular_F59E0B_16px.svg" mode="aspectFit"></image> {{item.significance}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态提示 -->
+  <view class="empty-state" wx:if="{{isSearching && searchResults.length === 0}}">
+    <view class="empty-icon">
+      <image src="/images/icons/culture/magnifying-glass_regular_9CA3AF_48px.svg" mode="aspectFit"></image>
+    </view>
+    <view class="empty-text">未找到相关结果</view>
+    <view class="empty-tip">请尝试其他关键词</view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!isSearching && filteredData.length === 0}}">
+    <view class="empty-icon">
+      <image src="/images/icons/culture/tag_regular_0891B2_48px.svg" mode="aspectFit"></image>
+    </view>
+    <view class="empty-text">暂无符合条件的文化内容</view>
+    <view class="empty-tip">请尝试调整筛选条件</view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.guide.mapper.SchoolHistoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.guide.entity.SchoolHistory">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="year" property="year"/>
+        <result column="period" property="period"/>
+        <result column="images" property="images"/>
+        <result column="significance" property="significance"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO school_history (title, content, year, period, images, significance)
+        VALUES (#{title}, #{content}, #{year}, #{period}, #{images}, #{significance})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM school_history WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM school_history ORDER BY year ASC, id ASC
+    </select>
+
+    <update id="update">
+        UPDATE school_history
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="year != null">year = #{year},</if>
+            <if test="period != null">period = #{period},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="significance != null">significance = #{significance}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM school_history WHERE id = #{id}
+    </delete>
+
+</mapper>
+

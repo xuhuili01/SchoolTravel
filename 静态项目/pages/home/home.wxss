@@ -1,0 +1,538 @@
+/* pages/home/home.wxss */
+.list-landscape-title {
+  padding-top: 5px;
+  font-size: 22px;
+  margin-left: 10px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.list-landscape-container {
+  margin-top: 10px;
+}
+
+.list-landscape-container .wx-swiper-dot.wx-swiper-dot-active {
+  width: 33rpx;
+  border-radius: 15rpx;
+  background-color: #0891b2;
+}
+
+/* 指示点靠右 */
+.wx-swiper-dots {
+  position: relative;
+  left: unset !important;
+  right: 0;
+}
+
+.list-landscape-container-swiper {
+  height: 388rpx;
+}
+
+.list-landscape-container-swiper-item {
+  margin-left: 22rpx;
+  /* height: 100%; */
+}
+
+.list-landscape-container-swiper-item-img {
+  width: 100%;
+  height: 388rpx;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.list-landscape-container-icon {
+  position: relative;
+  margin-top: -70rpx;
+  display: flex;
+  align-items: center;
+}
+
+.list-landscape-container-icon-img {
+  height: 140rpx;
+  width: 140rpx;
+}
+
+.list-landscape-container-icon-school {
+  height: 60rpx;
+  width: 174rpx;
+}
+
+.list-landscape-container-text {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 3px;
+  /* padding-bottom: 3px; */
+  font-size: 24px;
+  text-align: center;
+  color: #111827;
+}
+
+.list-info {
+  /* padding: 8px; */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 16px;
+  padding-bottom: 8px;
+}
+
+.list-info-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-info-container-titletext {
+  color: #ffffff !important;
+  border-radius: 20rpx;
+  padding: 12rpx 24rpx;
+  margin: 10rpx 0;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  letter-spacing: 2rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  -webkit-text-stroke: 1rpx rgba(0, 0, 0, 0.1);
+}
+
+.motto-honor {
+  display: flex;
+  justify-content: space-around;
+  padding: 10rpx 20rpx;
+  gap: 20rpx;
+}
+
+.red {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+}
+
+.blue {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+}
+
+.green {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.list-info-container-text {
+  margin-top: 5px;
+  width: 100%;
+  text-align: center;
+  color: #4b5563;
+}
+
+.list-row {
+  /* padding: 10px; */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.list-row-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-row-container-img {
+  width: 50px;
+  height: 50px;
+}
+
+.list-row-container-text {
+  font-size: 15px;
+  margin-top: 5px;
+  color: #4b5563;
+}
+
+.list-l {
+  margin-top: 10px;
+}
+
+.list-list {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: solid 1px #e5e7eb;
+  background-color: #ffffff;
+}
+
+.list-list-left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.list-list-left-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.list-list-left-text {
+  font-size: 15px;
+  color: #111827;
+}
+
+.normal {
+  font-weight: normal;
+}
+
+.list-list-left-text-key {
+  font-size: 15px;
+  color: #0891b2;
+}
+
+.list-list-right {
+  width: 15px;
+  height: 15px;
+}
+
+.list-laba {
+  height: 37px;
+  display: flex;
+  align-items: center;
+  background-color: #ecfeff;
+}
+
+.list-laba-image {
+  width: 30px;
+  height: 30px;
+  margin-left: 10px;
+}
+
+.list-laba-text {
+  margin-left: 20px;
+  color: #0891b2;
+}
+
+.small_text {
+  font-size: small;
+  color: #9ca3af;
+}
+
+.weather_text {
+  color: #0891b2;
+  font-size: 20px;
+}
+
+.forward-button {
+  margin-top: 10px;
+}
+
+.card-container {
+  padding: 15px 8rpx;
+}
+
+.card-container-card {
+  margin: 0;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 失物招领卡片样式 */
+.lostfound-card {
+  padding: 24rpx 28rpx;
+}
+
+.lostfound-content {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.lostfound-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  color: #ffffff;
+  box-shadow: 0 6rpx 18rpx rgba(16, 185, 129, 0.4);
+}
+
+.lostfound-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.lostfound-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6rpx;
+}
+
+.lostfound-subtitle {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.card-container-card-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  position: relative;
+  margin-left: 20rpx;
+  height: 40rpx;
+  margin-bottom: 20rpx;
+  color: #111827;
+}
+
+.buttons-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 0 16rpx;
+  gap: 12rpx;
+}
+
+.function-button {
+  width: 100%;
+  height: 160rpx;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow:
+    0 6rpx 20rpx rgba(0, 0, 0, 0.12),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.3);
+}
+
+.function-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border-radius: 20rpx;
+  z-index: 0;
+}
+
+.function-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+.function-button:hover::after {
+  left: 100%;
+}
+
+.function-button:active {
+  transform: scale(0.96) translateY(1rpx);
+  box-shadow:
+    0 3rpx 12rpx rgba(0, 0, 0, 0.2),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.4);
+}
+
+/* 探索旅行风配色 - 功能按钮 */
+.function-button:nth-child(1) {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+}
+
+.function-button:nth-child(2) {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+}
+
+.function-button:nth-child(3) {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+.function-button:nth-child(4) {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.function-icon {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+  filter: drop-shadow(0 3rpx 6rpx rgba(0, 0, 0, 0.25));
+  z-index: 2;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0rpx);
+  }
+  50% {
+    transform: translateY(-4rpx);
+  }
+}
+
+.function-button:nth-child(1) .function-icon {
+  animation-delay: 0s;
+}
+
+.function-button:nth-child(2) .function-icon {
+  animation-delay: 0.5s;
+}
+
+.function-button:nth-child(3) .function-icon {
+  animation-delay: 1s;
+}
+
+.function-button:nth-child(4) .function-icon {
+  animation-delay: 1.5s;
+}
+
+.function-text {
+  font-size: 28rpx;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  position: relative;
+  letter-spacing: 0.5rpx;
+}
+
+.placeholder {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-container-card-button {
+  width: 160rpx;
+  height: 68rpx;
+}
+
+.yellow {
+  background-color: #fffbeb;
+  color: #f59e0b;
+}
+
+.blue {
+  background-color: #ecfeff;
+  color: #0891b2;
+}
+
+/* .red {
+  background-color: #FEF2F2;
+  color: #EF4444;
+}
+
+.green {
+  background-color: #ECFDF5;
+  color: #10B981;
+} */
+
+.card-container-weather {
+  margin: 0 1rpx;
+  padding-top: 15px;
+  border-radius: 10px;
+  height: 190px;
+  background: linear-gradient(to bottom, #0891b2, #06b6d4);
+}
+
+.card-container-weather-city {
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+  margin-left: 22px;
+  color: white;
+  height: 28px;
+}
+
+.card-container-weather-tmp {
+  margin-left: 15px;
+  margin-right: 15px;
+  font-size: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  height: 106px;
+}
+
+.card-container-weather-tmp-icon {
+  font-size: 80rpx;
+  line-height: 100px;
+  text-align: center;
+  width: 100px;
+  height: 100px;
+}
+
+.card-container-weather-info {
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-top: 8px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 21px;
+}
+
+.card-container-wave {
+  height: 80px;
+  width: 100%;
+  position: relative;
+  bottom: 50px;
+  mix-blend-mode: screen;
+  border-radius: 10px;
+}
+
+/* Phosphor Icons 图标样式 */
+.function-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.2));
+  z-index: 2;
+  position: relative;
+}
+
+.function-icon image {
+  width: 64rpx;
+  height: 64rpx;
+  filter: brightness(0) invert(1);
+}
+
+.lostfound-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  box-shadow: 0 6rpx 18rpx rgba(16, 185, 129, 0.4);
+}
+
+.lostfound-icon image {
+  width: 48rpx;
+  height: 48rpx;
+}

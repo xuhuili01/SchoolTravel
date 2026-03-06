@@ -1,0 +1,86 @@
+<!--pages/interaction/share/share.wxml-->
+<view class="share-container">
+  <!-- 顶部标题 -->
+  <view class="top-nav">
+    <text class="nav-title">选择分享方式</text>
+  </view>
+
+  <!-- 分享选项 -->
+  <view class="share-options">
+    <view class="share-item" bindtap="shareToFriend">
+      <view class="share-icon friend-icon">
+        <image src="/images/chat.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">微信好友</text>
+    </view>
+
+    <view class="share-item" bindtap="shareToTimeline">
+      <view class="share-icon timeline-icon">
+        <image src="/images/users.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">朋友圈</text>
+    </view>
+
+    <view class="share-item" bindtap="shareToQQ">
+      <view class="share-icon qq-icon">
+        <image src="/images/chat.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">QQ好友</text>
+    </view>
+
+    <view class="share-item" bindtap="copyLink">
+      <view class="share-icon link-icon">
+        <image src="/images/use.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">复制链接</text>
+    </view>
+
+    <view class="share-item" bindtap="generatePoster">
+      <view class="share-icon poster-icon">
+        <image src="/images/notes.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">生成海报</text>
+    </view>
+
+    <view class="share-item" bindtap="saveImage">
+      <view class="share-icon save-icon">
+        <image src="/images/laba.png" mode="aspectFit"></image>
+      </view>
+      <text class="share-text">保存图片</text>
+    </view>
+  </view>
+
+  <!-- 分享内容预览 -->
+  <view class="share-preview">
+    <text class="preview-title">分享内容预览</text>
+    <view class="preview-card">
+      <image class="preview-image" src="{{shareInfo.imageUrl}}" mode="aspectFill"></image>
+      <view class="preview-info">
+        <text class="preview-content">{{shareInfo.content}}</text>
+        <text class="preview-source">来自：{{shareInfo.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 海报生成弹窗 -->
+  <view class="poster-modal" wx:if="{{showPosterModal}}">
+    <view class="poster-content">
+      <view class="poster-header">
+        <text class="poster-title">分享海报</text>
+        <text class="poster-close" bindtap="closePosterModal">×</text>
+      </view>
+      <view class="poster-canvas-wrapper">
+        <canvas type="2d" id="posterCanvas" canvas-id="posterCanvas" class="poster-canvas"></canvas>
+      </view>
+      <view class="poster-actions">
+        <button class="poster-btn save-poster-btn" bindtap="savePosterToAlbum">保存到相册</button>
+        <button class="poster-btn share-poster-btn" open-type="share">分享给好友</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 取消按钮 -->
+  <view class="cancel-btn" bindtap="closeShare">
+    <text>取消</text>
+  </view>
+</view>

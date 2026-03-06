@@ -1,0 +1,206 @@
+<!--pages/booking/booking.wxml-->
+<view class="booking-container">
+  <!-- 顶部标题 -->
+  <view class="booking-header">
+    <text class="header-title">校园预约服务</text>
+    <text class="header-subtitle">智能预约入园系统</text>
+  </view>
+
+  <!-- 预约表单区域 -->
+  <view class="booking-form">
+    <view class="form-section">
+      <text class="section-title">预约日期</text>
+      <picker
+        class="date-picker"
+        mode="date"
+        bindchange="onDateChange"
+        value="{{dateValue}}"
+        start="{{minDate}}"
+        end="{{maxDate}}"
+      >
+        <view class="picker-text">{{selectedDate || '请选择预约日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">预约时间段</text>
+      <view class="time-slots">
+        <view
+          wx:for="{{timeSlots}}"
+          wx:key="id"
+          class="time-slot {{selectedTimeSlot.id === item.id ? 'selected' : ''}}"
+          bindtap="onTimeSlotSelect"
+          data-id="{{item.id}}"
+          data-time="{{item.time}}"
+          data-available="{{item.available}}"
+          data-quota="{{item.quota}}"
+        >
+          <text class="slot-time">{{item.time}}</text>
+          <text class="slot-quota" wx:if="item.available">剩余{{item.quota}}个名额</text>
+          <text class="slot-full" wx:else>已满</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">预约人数</text>
+      <view class="people-selector">
+        <button class="people-btn" bindtap="onPeopleDecrease" disabled="{{selectedPeople <= 1}}">
+          -
+        </button>
+        <text class="people-count">{{selectedPeople}}</text>
+        <button class="people-btn" bindtap="onPeopleIncrease" disabled="{{selectedPeople >= 5}}">
+          +
+        </button>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">姓名</text>
+      <input
+        class="form-input"
+        placeholder="请输入您的姓名"
+        bindinput="onNameInput"
+        value="{{userName}}"
+      />
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">联系电话</text>
+      <input
+        class="form-input"
+        placeholder="请输入您的联系电话"
+        bindinput="onPhoneInput"
+        value="{{userPhone}}"
+        type="number"
+        maxlength="11"
+      />
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">预约备注</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入备注信息（选填）"
+        bindinput="onNoteInput"
+        value="{{bookingNote}}"
+        maxlength="100"
+      />
+    </view>
+
+    <button class="submit-btn" bindtap="submitBooking" disabled="{{!canSubmit}}">确认预约</button>
+  </view>
+
+  <!-- 预约统计信息 -->
+  <view class="booking-stats" wx:if="{{bookingRecords.length > 0}}">
+    <view class="stats-container">
+      <view class="stat-item">
+        <text class="stat-number">{{bookingStats.total}}</text>
+        <text class="stat-label">总预约</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{bookingStats.pending}}</text>
+        <text class="stat-label">待审核</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{bookingStats.approved}}</text>
+        <text class="stat-label">已通过</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{bookingStats.completed}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的预约记录 -->
+  <view class="booking-records">
+    <view class="records-header">
+      <text class="records-title">我的预约记录</text>
+      <text class="records-sync-time" wx:if="{{lastSyncTime}}">同步时间: {{lastSyncTime}}</text>
+    </view>
+    <scroll-view scroll-y="true" class="records-scroll">
+      <view class="record-list" wx:if="{{bookingRecords.length > 0}}">
+        <view wx:for="{{bookingRecords}}" wx:key="id" class="record-item">
+          <view class="record-header">
+            <text class="record-date">{{item.date}} {{item.time}}</text>
+            <text
+              class="record-status {{item.status === '已完成' ? 'status-completed' : item.status === '已取消' ? 'status-canceled' : 'status-pending'}}"
+              >{{item.status}}</text
+            >
+          </view>
+          <view class="record-info">
+            <view class="info-item">
+              <text class="info-label">预约人:</text>
+              <text class="info-value">{{item.userName}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">联系电话:</text>
+              <text class="info-value">{{item.userPhone}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">人数:</text>
+              <text class="info-value">{{item.people}}人</text>
+            </view>
+            <view class="info-item" wx:if="item.note">
+              <text class="info-label">备注:</text>
+              <text class="info-value">{{item.note}}</text>
+            </view>
+          </view>
+          <view class="record-actions">
+            <button class="action-btn view-btn" bindtap="viewBookingDetail" data-id="{{item.id}}">
+              查看详情
+            </button>
+            <button
+              class="action-btn cancel-btn"
+              bindtap="cancelBooking"
+              data-id="{{item.id}}"
+              wx:if="{{item.status === '待审核'}}"
+            >
+              取消预约
+            </button>
+            <button
+              class="action-btn certificate-btn"
+              bindtap="generateCertificate"
+              data-id="{{item.id}}"
+              wx:if="{{item.status === '已通过' || item.status === '已完成'}}"
+            >
+              电子凭证
+            </button>
+          </view>
+        </view>
+      </view>
+      <view class="no-records" wx:else>
+        <text>暂无预约记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 预约规则说明 -->
+  <view class="booking-rules">
+    <text class="rules-title">预约规则</text>
+    <view class="rules-content">
+      <view class="rule-item">
+        <image class="rule-icon" src="/images/icons/culture/push-pin_rule_regular_0891B2_20px.svg" mode="aspectFit"></image>
+        <text class="rule-text">预约需提前1-7天进行</text>
+      </view>
+      <view class="rule-item">
+        <image class="rule-icon" src="/images/icons/culture/push-pin_rule_regular_0891B2_20px.svg" mode="aspectFit"></image>
+        <text class="rule-text">每个预约最多可预约5人</text>
+      </view>
+      <view class="rule-item">
+        <image class="rule-icon" src="/images/icons/culture/push-pin_rule_regular_0891B2_20px.svg" mode="aspectFit"></image>
+        <text class="rule-text">预约后请准时入园，迟到15分钟视为自动放弃</text>
+      </view>
+      <view class="rule-item">
+        <image class="rule-icon" src="/images/icons/culture/push-pin_rule_regular_0891B2_20px.svg" mode="aspectFit"></image>
+        <text class="rule-text">如需取消预约，请提前24小时操作</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回首页按钮 -->
+  <view class="back-to-home">
+    <button class="back-btn" bindtap="backToHome">返回首页</button>
+  </view>
+</view>

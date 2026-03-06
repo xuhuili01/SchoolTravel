@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.guide.mapper.PointsRewardMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.guide.entity.PointsReward">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="points" property="points"/>
+        <result column="description" property="description"/>
+        <result column="image" property="image"/>
+        <result column="stock" property="stock"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM points_reward ORDER BY points ASC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM points_reward WHERE id = #{id}
+    </select>
+
+    <update id="updateStock">
+        UPDATE points_reward SET stock = #{stock} WHERE id = #{id}
+    </update>
+
+</mapper>
+

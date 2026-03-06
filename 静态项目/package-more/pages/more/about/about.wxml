@@ -1,0 +1,93 @@
+<!--pages/more/about/about.wxml-->
+<view class="about-container">
+  <!-- 顶部品牌区域 -->
+  <view class="brand-section">
+    <view class="brand-logo">
+      <image src="/images/tabbar/icon_home_HL.png" mode="aspectFit"></image>
+    </view>
+    <text class="brand-name">校园智慧导览</text>
+    <text class="brand-slogan">探索校园，发现精彩</text>
+    <view class="version-tag">v{{version}}</view>
+  </view>
+
+  <!-- 项目介绍 -->
+  <view class="about-section">
+    <view class="section-header">
+      <image class="section-icon" src="/images/icons/profile/info_regular_3B82F6_24px.svg" mode="aspectFit"></image>
+      <text class="section-title">项目介绍</text>
+    </view>
+    <view class="section-content">
+      <text class="about-text" decode="true">&emsp;&emsp;校园智慧导览是一款专为大学生设计的校园服务小程序，集成了校园地图导航、场所预约、文化交流、互动分享等功能，致力于为师生提供便捷的校园生活体验。</text>
+      <text class="about-text" decode="true">&emsp;&emsp;我们的目标是让每一位校园探索者都能轻松发现身边的美好，连接校园的每一个角落。</text>
+    </view>
+  </view>
+
+  <!-- 核心功能 -->
+  <view class="about-section">
+    <view class="section-header">
+      <image class="section-icon" src="/images/icons/profile/star_menu_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+      <text class="section-title">核心功能</text>
+    </view>
+    <view class="feature-grid">
+      <view class="feature-item">
+        <view class="feature-icon map-icon">🗺️</view>
+        <text class="feature-name">智能导航</text>
+        <text class="feature-desc">精准定位 路径规划</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon booking-icon">📅</view>
+        <text class="feature-name">场所预约</text>
+        <text class="feature-desc">一键预约 省时便捷</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon culture-icon">🏛️</view>
+        <text class="feature-name">校园文化</text>
+        <text class="feature-desc">探索历史 传承精神</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon social-icon">💬</view>
+        <text class="feature-name">互动分享</text>
+        <text class="feature-desc">连接彼此 共享精彩</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系我们 -->
+  <view class="about-section">
+    <view class="section-header">
+      <image class="section-icon" src="/images/icons/profile/chats_regular_F97316_24px.svg" mode="aspectFit"></image>
+      <text class="section-title">联系我们</text>
+    </view>
+    <view class="contact-list">
+      <view class="contact-item">
+        <text class="contact-label">邮箱</text>
+        <text class="contact-value">campus@example.edu.cn</text>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">地址</text>
+        <text class="contact-value">校园信息技术中心</text>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">工作时间</text>
+        <text class="contact-value">周一至周五 9:00-17:00</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 致谢 -->
+  <view class="about-section">
+    <view class="section-header">
+      <image class="section-icon" src="/images/icons/profile/heart_menu_fill_EF4444_24px.svg" mode="aspectFit"></image>
+      <text class="section-title">特别致谢</text>
+    </view>
+    <view class="section-content">
+      <text class="about-text" decode="true">&emsp;&emsp;感谢所有为这个项目付出努力的开发者、设计师和测试人员。感谢学校各部门的支持与配合，感谢每一位用户的反馈与建议。</text>
+    </view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="about-footer">
+    <text class="footer-text">© 2024 校园智慧导览团队 版权所有</text>
+    <text class="footer-text">Made with ❤️ for students</text>
+  </view>
+</view>

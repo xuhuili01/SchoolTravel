@@ -1,0 +1,170 @@
+/* pages/more/about/about.wxss */
+.about-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0891b2 0%, #06b6d4 30%, #f5f7fa 30%, #f5f7fa 100%);
+  padding-bottom: 60rpx;
+}
+
+/* 品牌区域 */
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  color: #ffffff;
+}
+
+.brand-logo {
+  width: 140rpx;
+  height: 140rpx;
+  background: #ffffff;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+  margin-bottom: 30rpx;
+}
+
+.brand-logo image {
+  width: 100rpx;
+  height: 100rpx;
+}
+
+.brand-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.brand-slogan {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+
+.version-tag {
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+/* 内容区域 */
+.about-section {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin: 0 24rpx 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.section-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.section-content {
+  padding: 0 8rpx;
+}
+
+.about-text {
+  display: block;
+  font-size: 28rpx;
+  color: #4b5563;
+  line-height: 1.8;
+  margin-bottom: 16rpx;
+}
+
+/* 功能网格 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.feature-item {
+  background: #f8fafc;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.feature-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.feature-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8rpx;
+}
+
+.feature-desc {
+  display: block;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 联系列表 */
+.contact-list {
+  padding: 0 8rpx;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.contact-value {
+  font-size: 28rpx;
+  color: #0891b2;
+  font-weight: 500;
+}
+
+/* 底部版权 */
+.about-footer {
+  text-align: center;
+  padding: 40rpx 20rpx;
+  margin-top: 20rpx;
+}
+
+.footer-text {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}

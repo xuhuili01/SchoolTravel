@@ -1,0 +1,115 @@
+<!--pages/profile/likes/likes.wxml-->
+<view class="likes-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的点赞</text>
+    <text class="page-subtitle">共 {{likedItems.length}} 条点赞内容</text>
+  </view>
+
+  <!-- 内容列表 -->
+  <scroll-view
+    class="content-list"
+    wx:if="{{likedItems.length > 0}}"
+    scroll-y="true"
+    bindscrolltolower="loadMoreLikedItems"
+  >
+    <block wx:for="{{likedItems}}" wx:key="id">
+      <view class="content-item">
+        <!-- 内容头部 -->
+        <view class="item-header">
+          <view class="user-info">
+            <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="user-details">
+              <text class="user-name">{{item.username}}</text>
+              <text class="post-time">{{item.time}}</text>
+            </view>
+          </view>
+          <view class="like-status">
+            <image class="like-icon" src="/images/icons/interaction/heart_fill_EF4444_24px.svg" mode="aspectFit"></image>
+            <text class="like-time">{{item.likeTime}}</text>
+          </view>
+        </view>
+
+        <!-- 内容主体 -->
+        <view class="item-content" bindtap="viewContentDetail" data-id="{{item.id}}">
+          <text class="content-text">{{item.content}}</text>
+          <view class="content-images" wx:if="{{item.images && item.images.length > 0}}">
+            <image
+              class="content-image"
+              src="{{item.images[0]}}"
+              mode="aspectFill"
+              wx:if="{{item.images.length === 1}}"
+            ></image>
+            <view class="image-grid" wx:if="{{item.images.length > 1}}">
+              <block wx:for="{{item.images}}" wx:for-item="img" wx:for-index="idx" wx:key="idx">
+                <image
+                  class="grid-image"
+                  src="{{img}}"
+                  mode="aspectFill"
+                  wx:if="{{idx < 3}}"
+                ></image>
+              </block>
+              <view class="more-images" wx:if="{{item.images.length > 3}}">
+                <text class="more-count">+{{item.images.length - 3}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 内容底部 -->
+        <view class="item-footer">
+          <view class="interaction-stats">
+            <view class="stat-item">
+              <image class="stat-icon" src="/images/icons/interaction/heart_fill_EF4444_24px.svg" mode="aspectFit"></image>
+              <text class="stat-number">{{item.likes}}</text>
+            </view>
+            <view class="stat-item">
+              <image class="stat-icon" src="/images/icons/interaction/chat-circle_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+              <text class="stat-number">{{item.comments}}</text>
+            </view>
+            <view class="stat-item">
+              <image class="stat-icon" src="/images/icons/interaction/export_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+              <text class="stat-number">{{item.shares}}</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button
+              class="action-btn unlike-btn"
+              bindtap="unlikeItem"
+              data-id="{{item.id}}"
+              data-index="{{index}}"
+            >
+              <text class="btn-text">取消点赞</text>
+            </button>
+            <button
+              class="action-btn share-btn"
+              bindtap="shareItem"
+              data-id="{{item.id}}"
+              data-index="{{index}}"
+            >
+              <text class="btn-text">分享</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">
+      <image src="/images/icons/interaction/heart_empty_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+    </view>
+    <text class="empty-title">还没有点赞内容</text>
+    <text class="empty-desc">去发现页面看看精彩内容吧</text>
+    <button class="explore-btn" bindtap="goToDiscovery">
+      <image class="btn-icon" src="/images/icons/culture/magnifying-glass_regular_9CA3AF_48px.svg" mode="aspectFit"></image>
+      <text class="btn-text">去发现页面</text>
+    </button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tips" wx:if="{{likedItems.length > 0}}">
+    <text class="tips-text">{{hasMore ? '加载更多...' : '已显示全部点赞内容'}}</text>
+  </view>
+</view>

@@ -1,0 +1,152 @@
+<!--pages/interaction/detail/detail.wxml-->
+<view class="detail-container">
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="detail-content" wx:else>
+    <view class="post-card">
+      <view class="post-header">
+        <image
+          class="author-avatar"
+          src="{{post.authorAvatar || '/images/hat.png'}}"
+          mode="aspectFill"
+        ></image>
+        <view class="author-info">
+          <view class="author-row">
+            <text class="author-name">{{post.authorName || '校园用户'}}</text>
+            <view class="post-type-tag {{post.type}}">{{post.typeText}}</view>
+          </view>
+          <text class="post-time">{{post.time}}</text>
+        </view>
+        <view class="post-views">
+          <image class="views-icon" src="/images/icons/interaction/eye_regular_9CA3AF_20px.svg" mode="aspectFit"></image>
+          <text class="views-text">{{post.views || 0}}</text>
+        </view>
+      </view>
+
+      <view class="post-body">
+        <text class="post-title" wx:if="{{post.title}}">{{post.title}}</text>
+        <text class="post-content">{{post.content}}</text>
+
+        <view class="post-images" wx:if="{{post.images && post.images.length > 0}}">
+          <image
+            class="post-image {{post.images.length === 1 ? 'single' : ''}}"
+            wx:for="{{post.images}}"
+            wx:key="index"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-index="{{index}}"
+          ></image>
+        </view>
+
+        <view class="post-video" wx:if="{{post.videos && post.videos.length > 0}}">
+          <video
+            class="video-player"
+            src="{{post.videos[0]}}"
+            controls
+            show-center-play-btn
+            enable-progress-gesture
+          ></video>
+        </view>
+      </view>
+
+      <view class="post-footer">
+        <view class="footer-input" bindtap="focusCommentInput">
+          <text class="footer-input-text">说点什么...</text>
+        </view>
+        <view class="footer-actions">
+          <view class="footer-action-item {{post.isLiked ? 'active' : ''}}" bindtap="toggleLike">
+            <image class="footer-action-icon" src="/images/icons/interaction/{{post.isLiked ? 'heart_fill_EF4444' : 'heart_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="footer-action-num">{{post.likes || 0}}</text>
+          </view>
+          <view class="footer-action-item {{post.isBookmarked ? 'active' : ''}}" bindtap="toggleBookmark">
+            <image class="footer-action-icon" src="/images/icons/interaction/{{post.isBookmarked ? 'star_fill_F59E0B' : 'star_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="footer-action-num">{{post.bookmarks || 0}}</text>
+          </view>
+          <view class="footer-action-item" bindtap="scrollToComments">
+            <image class="footer-action-icon" src="/images/icons/interaction/chat-circle_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+            <text class="footer-action-num">{{post.comments || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="comments-card">
+      <view class="section-header">
+        <text class="section-title">评论</text>
+        <text class="section-count">({{post.comments || 0}})</text>
+      </view>
+
+      <view class="comment-list" wx:if="{{comments.length > 0}}">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+          <image
+            class="comment-avatar"
+            src="{{item.avatar || '/images/hat.png'}}"
+            mode="aspectFill"
+          ></image>
+          <view class="comment-content">
+            <view class="comment-header">
+              <text class="comment-author">{{item.username}}</text>
+              <text class="comment-time">{{item.formattedTime}}</text>
+            </view>
+            <text class="comment-text">{{item.content}}</text>
+            <view class="comment-actions">
+              <view class="comment-action" bindtap="likeComment" data-id="{{item.id}}">
+                <image class="comment-action-icon" src="/images/icons/interaction/{{item.isLiked ? 'heart_fill_EF4444' : 'heart_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+                <text class="comment-action-text">{{item.likes || 0}}</text>
+              </view>
+              <view
+                class="comment-action"
+                bindtap="replyToComment"
+                data-id="{{item.id}}"
+                data-username="{{item.username}}"
+              >
+                <image class="comment-action-icon" src="/images/icons/interaction/chat-circle_reply_regular_0891B2_20px.svg" mode="aspectFit"></image>
+                <text class="comment-action-text">回复</text>
+              </view>
+            </view>
+
+            <view class="replies" wx:if="{{item.replies && item.replies.length > 0}}">
+              <view class="reply-item" wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id">
+                <text class="reply-author">{{reply.username}}</text>
+                <text class="reply-text">回复</text>
+                <text class="reply-to">{{reply.replyTo}}：</text>
+                <text class="reply-content">{{reply.content}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 加载更多 -->
+        <view class="load-more-container" wx:if="{{hasMoreComments || isLoadingMore}}">
+          <view class="load-more-btn" wx:if="{{!isLoadingMore && hasMoreComments}}" bindtap="loadMoreComments">
+            <text class="load-more-text">加载更多评论</text>
+          </view>
+          <view class="loading-more" wx:if="{{isLoadingMore}}">
+            <text class="loading-text">加载中...</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-comments" wx:else>
+        <text class="empty-text">暂无评论，快来抢沙发吧~</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-input-bar">
+    <input
+      class="comment-input"
+      placeholder="{{replyingTo ? '回复 ' + replyingTo + '...' : '写下你的评论...'}}"
+      value="{{commentContent}}"
+      bindinput="onCommentInput"
+      confirm-type="send"
+      bindconfirm="submitComment"
+      focus="{{isInputFocused}}"
+    />
+    <view class="send-btn" bindtap="submitComment">发送</view>
+  </view>
+</view>

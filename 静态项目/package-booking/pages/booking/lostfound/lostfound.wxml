@@ -1,0 +1,259 @@
+<!--pages/booking/lostfound/lostfound.wxml-->
+<view class="lostfound-container">
+  <!-- 顶部标题 -->
+  <view class="lostfound-header">
+    <text class="header-title">校园失物招领</text>
+    <text class="header-subtitle">帮助找回遗失物品，共建和谐校园</text>
+  </view>
+
+  <!-- 搜索和筛选区域 -->
+  <view class="search-filter">
+    <view class="search-box">
+      <input
+        class="search-input"
+        placeholder="搜索物品名称或描述"
+        bindinput="onSearchInput"
+        value="{{searchKeyword}}"
+      />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+
+    <view class="filter-tabs">
+      <view
+        class="filter-tab {{currentTab === 'all' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="all"
+      >
+        <text>全部</text>
+      </view>
+      <view
+        class="filter-tab {{currentTab === 'lost' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="lost"
+      >
+        <text>失物</text>
+      </view>
+      <view
+        class="filter-tab {{currentTab === 'found' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="found"
+      >
+        <text>招领</text>
+      </view>
+      <view
+        class="filter-tab {{currentTab === 'mine' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="mine"
+      >
+        <text>我的</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-section">
+    <button class="publish-btn" bindtap="showPublishModal">
+      <text class="publish-icon">+</text>
+      <text>发布信息</text>
+    </button>
+  </view>
+
+  <!-- 信息列表 -->
+  <view class="items-list">
+    <scroll-view scroll-y="true" class="list-scroll">
+      <view class="item-list" wx:if="{{filteredItems.length > 0}}">
+        <view wx:for="{{filteredItems}}" wx:key="id" class="item-card">
+          <view class="item-header">
+            <view class="item-type {{item.type === 'lost' ? 'type-lost' : 'type-found'}}">
+              <text>{{item.type === 'lost' ? '失物' : '招领'}}</text>
+            </view>
+            <text class="item-time">{{item.createTime}}</text>
+          </view>
+
+          <view class="item-content">
+            <view class="item-image" wx:if="{{item.image}}">
+              <image
+                src="{{item.image}}"
+                mode="aspectFill"
+                bindtap="previewImage"
+                data-src="{{item.image}}"
+              ></image>
+            </view>
+
+            <view class="item-info">
+              <text class="item-title">{{item.title}}</text>
+              <text class="item-desc">{{item.description}}</text>
+
+              <view class="item-details">
+                <view class="detail-item">
+                  <text class="detail-label">地点:</text>
+                  <text class="detail-value">{{item.location}}</text>
+                </view>
+                <view class="detail-item">
+                  <text class="detail-label">时间:</text>
+                  <text class="detail-value">{{item.lostFoundTime}}</text>
+                </view>
+                <view class="detail-item">
+                  <text class="detail-label">联系人:</text>
+                  <text class="detail-value">{{item.contactName}}</text>
+                </view>
+                <view class="detail-item">
+                  <text class="detail-label">电话:</text>
+                  <text class="detail-value">{{item.contactPhone}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="item-status">
+            <text
+              class="status-text {{item.status === 'found' ? 'status-found' : item.status === 'claimed' ? 'status-claimed' : 'status-lost'}}"
+            >
+              {{item.status === 'found' ? '已找到' : item.status === 'claimed' ? '已认领' :
+              '寻找中'}}
+            </text>
+            <view
+              class="item-actions"
+              wx:if="{{item.type === 'found' && item.status === 'found' && !item.isMine}}"
+            >
+              <button class="action-btn claim-btn" bindtap="claimItem" data-id="{{item.id}}">
+                认领
+              </button>
+            </view>
+            <view class="item-actions" wx:if="{{item.isMine}}">
+              <button class="action-btn edit-btn" bindtap="editItem" data-id="{{item.id}}">
+                编辑
+              </button>
+              <button class="action-btn delete-btn" bindtap="deleteItem" data-id="{{item.id}}">
+                删除
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="no-items" wx:else>
+        <text class="no-items-text">暂无相关信息</text>
+        <text class="no-items-hint">点击上方"发布信息"按钮发布第一条信息</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 发布信息模态框 -->
+  <view class="modal-mask" wx:if="{{showPublishModal}}" bindtap="hidePublishModal">
+    <view class="publish-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">发布{{publishType === 'lost' ? '失物' : '招领'}}信息</text>
+        <button class="modal-close" bindtap="hidePublishModal">×</button>
+      </view>
+
+      <view class="modal-content">
+        <view class="type-selector">
+          <view
+            class="type-option {{publishType === 'lost' ? 'active' : ''}}"
+            bindtap="setPublishType"
+            data-type="lost"
+          >
+            <text>失物</text>
+          </view>
+          <view
+            class="type-option {{publishType === 'found' ? 'active' : ''}}"
+            bindtap="setPublishType"
+            data-type="found"
+          >
+            <text>招领</text>
+          </view>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">物品名称</text>
+          <input
+            class="form-input"
+            placeholder="请输入物品名称"
+            bindinput="onTitleInput"
+            value="{{publishData.title}}"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">物品描述</text>
+          <textarea
+            class="form-textarea"
+            placeholder="请详细描述物品特征"
+            bindinput="onDescInput"
+            value="{{publishData.description}}"
+            maxlength="200"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">遗失/发现地点</text>
+          <input
+            class="form-input"
+            placeholder="请输入具体地点"
+            bindinput="onLocationInput"
+            value="{{publishData.location}}"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">时间</text>
+          <picker
+            class="form-picker"
+            mode="date"
+            bindchange="onDateChange"
+            value="{{publishData.date}}"
+          >
+            <view class="picker-text">{{publishData.date || '请选择日期'}}</view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">联系人</text>
+          <input
+            class="form-input"
+            placeholder="请输入联系人姓名"
+            bindinput="onContactNameInput"
+            value="{{publishData.contactName}}"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">联系电话</text>
+          <input
+            class="form-input"
+            placeholder="请输入联系电话"
+            bindinput="onContactPhoneInput"
+            value="{{publishData.contactPhone}}"
+            type="number"
+            maxlength="11"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">上传图片（选填）</text>
+          <view class="image-upload">
+            <view class="upload-btn" bindtap="chooseImage">
+              <text class="upload-icon">+</text>
+              <text class="upload-text">选择图片</text>
+            </view>
+            <image
+              class="preview-image"
+              src="{{publishData.image}}"
+              mode="aspectFill"
+              wx:if="{{publishData.image}}"
+              bindtap="previewUploadImage"
+            ></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hidePublishModal">取消</button>
+        <button class="modal-btn submit-btn" bindtap="submitPublish" disabled="{{!canPublish}}">
+          发布
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

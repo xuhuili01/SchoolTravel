@@ -1,0 +1,207 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-container">
+  <!-- 顶部背景装饰 -->
+  <view class="header-bg">
+    <view class="bg-gradient"></view>
+    <view class="bg-pattern"></view>
+  </view>
+
+  <!-- 用户信息区域 -->
+  <view class="user-info-section">
+    <view class="user-avatar-container">
+      <view class="user-avatar">
+        <image
+          src="{{isLoggedIn && userInfo && userInfo.avatarUrl ? userInfo.avatarUrl : '/images/tabbar/icon_home_HL.png'}}"
+          mode="aspectFill"
+        ></image>
+        <view class="avatar-badge" wx:if="{{isLoggedIn}}">
+          <image class="badge-icon" src="/images/icons/profile/graduation-cap_fill_0891B2_24px.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+
+      <view class="user-details">
+        <view class="user-name-container">
+          <text class="user-name"
+            >{{isLoggedIn && userInfo && userInfo.nickname ? userInfo.nickname : '校园探索者'}}</text
+          >
+          <view class="user-level" wx:if="{{isLoggedIn}}">
+            <text class="level-text">Lv.5</text>
+          </view>
+        </view>
+        <text class="user-id"
+          >ID: {{isLoggedIn ? (userInfo && userInfo.userId ? userInfo.userId : '20240001') :
+          '未登录'}}</text
+        >
+        <text class="user-desc" wx:if="{{isLoggedIn}}">发现校园之美，记录精彩瞬间 ✨</text>
+        <text class="user-desc" wx:else>登录后可享受更多功能</text>
+      </view>
+
+      <view class="user-status" wx:if="{{isLoggedIn}}">
+        <text class="status-text">{{userStatusLabel || '活跃用户'}}</text>
+      </view>
+    </view>
+
+    <!-- 登录/退出按钮 -->
+    <view class="login-actions" wx:if="{{!isLoggedIn}}">
+      <button class="login-btn" bindtap="navigateToLogin">立即登录</button>
+    </view>
+
+    <view class="user-stats" wx:if="{{isLoggedIn}}">
+      <view class="stat-item" bindtap="viewLikesDetail">
+        <text class="stat-number">{{stats.likes}}</text>
+        <text class="stat-label">获赞</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="viewSharesDetail">
+        <text class="stat-number">{{stats.shares}}</text>
+        <text class="stat-label">分享</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="viewDaysDetail">
+        <text class="stat-number">{{stats.days}}</text>
+        <text class="stat-label">天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单区域 -->
+  <view class="menu-section" wx:if="{{isLoggedIn}}">
+    <view class="menu-section-header">
+      <text class="menu-section-title">我的内容</text>
+      <text class="menu-section-subtitle">管理你的校园足迹</text>
+    </view>
+
+    <view class="menu-grid">
+      <view
+        class="menu-item"
+        bindtap="navigateToLikes"
+        hover-class="menu-item-hover"
+        hover-stay-time="100"
+      >
+        <view class="menu-icon-container">
+          <view class="menu-icon likes-icon">
+            <image src="/images/icons/profile/heart_menu_fill_EF4444_32px.svg" mode="aspectFit"></image>
+          </view>
+        </view>
+        <text class="menu-text">我的点赞</text>
+        <text class="menu-desc">给喜欢的内容点赞</text>
+      </view>
+
+      <view
+        class="menu-item"
+        bindtap="navigateToBookmarks"
+        hover-class="menu-item-hover"
+        hover-stay-time="100"
+      >
+        <view class="menu-icon-container">
+          <view class="menu-icon bookmarks-icon">
+            <image src="/images/icons/profile/star_menu_fill_F59E0B_32px.svg" mode="aspectFit"></image>
+          </view>
+        </view>
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-desc">收藏精彩内容</text>
+      </view>
+
+      <view
+        class="menu-item"
+        bindtap="navigateToPosts"
+        hover-class="menu-item-hover"
+        hover-stay-time="100"
+      >
+        <view class="menu-icon-container">
+          <view class="menu-icon posts-icon">
+            <image src="/images/icons/profile/note_regular_0891B2_32px.svg" mode="aspectFit"></image>
+          </view>
+          <view class="menu-badge" wx:if="{{myPosts.length > 0}}">{{myPosts.length}}</view>
+        </view>
+        <text class="menu-text">我的发布</text>
+        <text class="menu-desc">发布校园动态</text>
+      </view>
+
+      <view
+        class="menu-item"
+        bindtap="navigateToInteractions"
+        hover-class="menu-item-hover"
+        hover-stay-time="100"
+      >
+        <view class="menu-icon-container">
+          <view class="menu-icon interactions-icon">
+            <image src="/images/icons/profile/chats_regular_F97316_32px.svg" mode="aspectFit"></image>
+          </view>
+          <view class="menu-badge" wx:if="{{myInteractions.length > 0}}"
+            >{{myInteractions.length}}</view
+          >
+        </view>
+        <text class="menu-text">我的互动</text>
+        <text class="menu-desc">查看互动历史</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近活动区域 -->
+  <view class="recent-activity-section" wx:if="{{isLoggedIn}}">
+    <view class="section-header">
+      <text class="section-title">最近活动</text>
+      <text class="section-more" bindtap="viewAllActivity">查看全部</text>
+    </view>
+
+    <view class="activity-list" wx:if="{{recentActivity.length > 0}}">
+      <block wx:for="{{recentActivity}}" wx:key="id">
+        <view class="activity-item">
+          <view class="activity-icon">
+            <text>{{item.icon}}</text>
+          </view>
+          <view class="activity-content">
+            <text class="activity-title">{{item.title}}</text>
+            <text class="activity-time">{{item.time}}</text>
+          </view>
+          <view class="activity-arrow">
+            <text>›</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="empty-activity" wx:else>
+      <text class="empty-text">暂无最近活动</text>
+    </view>
+  </view>
+
+  <!-- 设置区域 -->
+  <view class="settings-section">
+    <view class="menu-list">
+      <view class="menu-list-item" bindtap="editProfile" wx:if="{{isLoggedIn}}">
+        <view class="item-icon">
+          <image src="/images/icons/profile/user_regular_4B5563_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="item-text">编辑资料</text>
+        <view class="item-arrow">›</view>
+      </view>
+
+      <view class="menu-list-item" bindtap="viewSettings">
+        <view class="item-icon">
+          <image src="/images/icons/profile/gear_regular_4B5563_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="item-text">设置</text>
+        <view class="item-arrow">›</view>
+      </view>
+
+      <view class="menu-list-item" bindtap="viewAbout">
+        <view class="item-icon">
+          <image src="/images/icons/profile/info_regular_3B82F6_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="item-text">关于我们</text>
+        <view class="item-arrow">›</view>
+      </view>
+
+      <!-- 退出登录 -->
+      <view class="menu-list-item logout-item" bindtap="handleLogout" wx:if="{{isLoggedIn}}">
+        <view class="item-icon">
+          <image src="/images/icons/profile/sign-out_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+        </view>
+        <text class="item-text logout-text">退出登录</text>
+        <view class="item-arrow">›</view>
+      </view>
+    </view>
+  </view>
+</view>

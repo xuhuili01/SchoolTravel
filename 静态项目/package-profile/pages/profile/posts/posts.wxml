@@ -1,0 +1,159 @@
+<!--pages/profile/posts/posts.wxml-->
+<view class="posts-container">
+  <!-- 页面标题（仿照我的收藏页面） -->
+  <view class="page-header">
+    <text class="page-title">我的发布</text>
+    <text class="page-subtitle">共 {{posts.length}} 篇内容</text>
+  </view>
+
+  <!-- 内容列表 -->
+  <scroll-view
+    scroll-y="true"
+    class="posts-list"
+    refresher-enabled="true"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{posts.length === 0}}">
+      <view class="empty-icon">
+        <image src="/images/icons/profile/note_regular_0891B2_32px.svg" mode="aspectFit"></image>
+      </view>
+      <text class="empty-title">暂无发布内容</text>
+      <text class="empty-desc">快去分享你的校园生活吧！</text>
+      <button class="publish-btn" bindtap="goToPublish">立即发布</button>
+    </view>
+
+    <!-- 内容列表 -->
+    <block wx:for="{{posts}}" wx:key="id">
+      <view class="post-item" bindtap="viewPostDetail" data-id="{{item.id}}">
+        <!-- 内容头部 -->
+        <view class="post-header">
+          <view class="user-info">
+            <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="user-details">
+              <text class="username">{{item.username}}</text>
+              <text class="post-time">{{item.time}}</text>
+            </view>
+          </view>
+          <view class="post-actions">
+            <view
+              class="action-btn"
+              catchtap="showActionSheet"
+              data-id="{{item.id}}"
+              data-index="{{index}}"
+            >
+              <text class="action-icon">⋯</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 内容类型标签 -->
+        <view class="post-type">
+          <text class="type-badge {{item.type}}"
+            >{{item.type === 'text' ? '图文' : item.type === 'video' ? '视频' : '问答'}}</text
+          >
+        </view>
+
+        <!-- 内容标题 -->
+        <view class="post-title">
+          <text class="title-text">{{item.title}}</text>
+        </view>
+
+        <!-- 内容正文 -->
+        <view class="post-content">
+          <text class="content-text">{{item.content}}</text>
+        </view>
+
+        <!-- 图片内容 -->
+        <view class="post-images" wx:if="{{item.images && item.images.length > 0}}">
+          <scroll-view scroll-x="true" class="images-scroll">
+            <view class="images-container">
+              <image
+                wx:for="{{item.images}}"
+                wx:key="index"
+                src="{{item}}"
+                mode="aspectFill"
+                class="post-image"
+                bindtap="previewImage"
+                data-index="{{index}}"
+                data-urls="{{item.images}}"
+              ></image>
+            </view>
+          </scroll-view>
+        </view>
+
+        <!-- 视频内容 -->
+        <view class="post-video" wx:if="{{item.videoUrl}}">
+          <video
+            src="{{item.videoUrl}}"
+            class="video-player"
+            controls
+            poster="/images/video-poster.png"
+          ></video>
+        </view>
+
+        <!-- 问答标签 -->
+        <view class="post-tag" wx:if="{{item.tag}}">
+          <text class="tag-text">#{{item.tag}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="post-actions-bar">
+          <view
+            class="action-btn {{item.isBookmarked ? 'active' : ''}}"
+            catchtap="toggleBookmark"
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <image class="action-icon" src="/images/icons/interaction/{{item.isBookmarked ? 'star_fill_F59E0B' : 'star_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">收藏 {{item.bookmarks || 0}}</text>
+          </view>
+          <view
+            class="action-btn {{item.isLiked ? 'active' : ''}}"
+            catchtap="toggleLike"
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <image class="action-icon" src="/images/icons/interaction/{{item.isLiked ? 'heart_fill_EF4444' : 'heart_empty_regular_9CA3AF'}}_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">点赞 {{item.likes || 0}}</text>
+          </view>
+          <view class="action-btn" catchtap="viewComments" data-id="{{item.id}}">
+            <image class="action-icon" src="/images/icons/interaction/chat-circle_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">评论 {{item.comments || 0}}</text>
+          </view>
+          <view class="action-btn" catchtap="sharePost" data-id="{{item.id}}">
+            <image class="action-icon" src="/images/icons/interaction/export_regular_9CA3AF_24px.svg" mode="aspectFit"></image>
+            <text class="action-text">分享</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多内容了</text>
+    </view>
+  </scroll-view>
+
+  <!-- 操作菜单 -->
+  <view class="action-sheet {{showActions ? 'show' : ''}}" wx:if="{{showActions}}">
+    <view class="action-sheet-mask" bindtap="hideActionSheet"></view>
+    <view class="action-sheet-content">
+      <view class="action-item" bindtap="editPost">
+        <text class="action-icon">✏️</text>
+        <text class="action-text">编辑</text>
+      </view>
+      <view class="action-item" bindtap="deletePost">
+        <text class="action-icon">🗑️</text>
+        <text class="action-text">删除</text>
+      </view>
+      <view class="action-cancel" bindtap="hideActionSheet">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+</view>

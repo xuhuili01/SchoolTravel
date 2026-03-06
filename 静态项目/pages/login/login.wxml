@@ -1,0 +1,83 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 顶部蓝色背景区域 -->
+  <view class="header-section">
+    <view class="header-bg"></view>
+    
+    <!-- Logo区域 -->
+    <view class="logo-section">
+      <view class="logo-circle">
+        <image class="logo-image" src="/images/xiaohui.png" mode="aspectFit"></image>
+      </view>
+      <text class="app-name">校园智慧导览</text>
+      <text class="app-slogan">智能导览 校园文化 互动交流</text>
+    </view>
+  </view>
+
+  <!-- 登录表单卡片 -->
+  <view class="login-card">
+    <view class="card-header">
+      <text class="title-text">欢迎回来</text>
+      <text class="title-desc">完善头像与昵称后即可一键登录</text>
+    </view>
+
+    <!-- 头像选择 -->
+    <view class="form-item">
+      <text class="form-label">头像</text>
+      <button class="avatar-selector" style="width: 100%; padding: 32rpx 28rpx; min-height: 130rpx; margin: 0;" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <view class="avatar-info">
+          <block wx:if="{{avatarUrl}}">
+            <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
+          </block>
+          <block wx:else>
+            <view class="avatar-placeholder">
+              <image class="avatar-icon" src="/images/users.png" mode="aspectFit"></image>
+            </view>
+          </block>
+          <view class="avatar-text">
+            <text class="avatar-title">选择头像</text>
+            <text class="avatar-desc">用于展示你的个人资料</text>
+          </view>
+        </view>
+        <text class="arrow">></text>
+      </button>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <view class="input-box">
+        <input
+          type="nickname"
+          class="nickname-input"
+          placeholder="请输入昵称"
+          value="{{nickName}}"
+          bind:input="onInputNickName"
+        />
+      </view>
+    </view>
+
+    <!-- 微信登录按钮 -->
+    <button
+      class="wechat-btn"
+      bindtap="handleWechatLogin"
+      disabled="{{isLoading}}"
+      hover-class="btn-hover"
+    >
+      <text class="btn-text">{{isLoading ? '登录中...' : '微信一键登录'}}</text>
+    </button>
+
+    <!-- 游客模式 -->
+    <view class="visitor-link" bindtap="enterAsVisitor">
+      <text>暂不登录，以游客身份进入</text>
+    </view>
+  </view>
+
+  <!-- 底部协议 -->
+  <view class="agreement-section">
+    <text class="agreement-text">登录即表示您同意</text>
+    <text class="agreement-link" bindtap="viewUserAgreement">《用户协议》</text>
+    <text class="agreement-text">和</text>
+    <text class="agreement-link" bindtap="viewPrivacyPolicy">《隐私政策》</text>
+  </view>
+</view>
