@@ -20,6 +20,9 @@ Thumbs.db
 # IDE
 .idea/
 .vscode/
+.cursor/
+.trae/
+.windsurf/
 *.swp
 *.swo
 
