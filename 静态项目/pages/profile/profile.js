@@ -10,6 +10,7 @@ Page({
   data: {
     isLoggedIn: false,
     userInfo: null,
+    userLevel: 1,
     userStatusLabel: '',
     stats: {
       likes: 0,
@@ -85,6 +86,16 @@ Page({
     // 根据统计数据计算用户状态标签
     const userStatusLabel = this.calculateUserStatus(stats);
 
+    // 动态计算用户等级
+    const userLevel = this.calculateUserLevel({
+      likes: myLikes.length,
+      bookmarks: myBookmarks.length,
+      posts: myPosts.length,
+      interactions: myInteractions.length,
+      shares: stats.shares,
+      days: stats.days,
+    });
+
     this.setData({
       myLikes,
       myBookmarks,
@@ -92,6 +103,7 @@ Page({
       myInteractions,
       stats,
       userStatusLabel,
+      userLevel,
     });
   },
 
@@ -119,6 +131,43 @@ Page({
     }
 
     return '活跃用户';
+  },
+
+  /**
+   * 根据用户行为动态计算用户等级（Lv）
+   * 说明：
+   * - 使用本地存储中的统计数据进行简单的计算
+   * - 通过分数累加计算等级，分数阈值可根据需求调整
+   * - 默认最低等级为 1
+   */
+  calculateUserLevel(payload) {
+    const p = payload || {};
+
+    const likes = Number(p.likes) || 0;
+    const bookmarks = Number(p.bookmarks) || 0;
+    const posts = Number(p.posts) || 0;
+    const interactions = Number(p.interactions) || 0;
+    const shares = Number(p.shares) || 0;
+    const days = Number(p.days) || 0;
+
+    // 简单的评分规则（可根据需求调整）
+    // - 点赞：1 分
+    // - 收藏：2 分
+    // - 发布：5 分
+    // - 分享：3 分
+    // - 活跃天数：1 分
+    // - 互动记录：1 分（参考性质）
+    const score =
+      likes * 1 +
+      bookmarks * 2 +
+      posts * 5 +
+      shares * 3 +
+      days * 1 +
+      interactions * 1;
+
+    // 等级线性增长：每 20 分升 1 级，最高 50 级
+    const level = Math.min(50, Math.max(1, Math.floor(score / 20) + 1));
+    return level;
   },
 
   /**

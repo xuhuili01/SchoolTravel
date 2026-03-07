@@ -22,4 +22,37 @@
         SELECT * FROM cultural_feature ORDER BY id
     </select>
 
+    <select id="selectByKeyword" resultMap="BaseResultMap">
+        SELECT * FROM cultural_feature
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (title LIKE CONCAT('%', #{keyword}, '%')
+                     OR content LIKE CONCAT('%', #{keyword}, '%')
+                     OR description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cultural_feature (title, content, icon, description, significance)
+        VALUES (#{title}, #{content}, #{icon}, #{description}, #{significance})
+    </insert>
+
+    <update id="update">
+        UPDATE cultural_feature
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="significance != null">significance = #{significance}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM cultural_feature WHERE id = #{id}
+    </delete>
+
 </mapper>

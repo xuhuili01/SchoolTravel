@@ -474,12 +474,23 @@
   height: 106px;
 }
 
+.weather-icon-text {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
 .card-container-weather-tmp-icon {
   font-size: 80rpx;
   line-height: 100px;
   text-align: center;
   width: 100px;
   height: 100px;
+}
+
+.card-container-weather-text {
+  font-size: 32rpx;
+  color: white;
 }
 
 .card-container-weather-info {

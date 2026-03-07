@@ -25,7 +25,7 @@ Page({
    */
   copyEmail() {
     wx.setClipboardData({
-      data: 'campus@example.edu.cn',
+      data: '1265928722@qq.com',
       success: () => {
         wx.showToast({
           title: '邮箱已复制',
@@ -40,8 +40,8 @@ Page({
    */
   previewLogo() {
     wx.previewImage({
-      urls: ['/images/tabbar/icon_home_HL.png'],
-      current: '/images/tabbar/icon_home_HL.png',
+      urls: ['/images/xiaohui.png'],
+      current: '/images/xiaohui.png',
     });
   },
 
@@ -50,7 +50,7 @@ Page({
    */
   onShareAppMessage() {
     return {
-      title: '关于 - 校园智慧导览',
+      title: '关于 - 经慧导',
       path: '/package-more/pages/more/about/about',
       imageUrl: '/images/zhixie_up.jpg',
     };
@@ -61,7 +61,7 @@ Page({
    */
   onShareTimeline() {
     return {
-      title: '校园智慧导览 - 探索校园，发现精彩',
+      title: '经慧导 - 探索校园，发现精彩',
       query: '',
       imageUrl: '/images/zhixie_up.jpg',
     };

@@ -9,10 +9,10 @@ import java.util.List;
 
 @Mapper
 public interface SiteCategoryMapper {
-    
-    @Select("SELECT * FROM site_category WHERE id = #{id}")
     SiteCategory selectById(@Param("id") Long id);
-    
-    @Select("SELECT * FROM site_category WHERE campus_id = #{campusId} ORDER BY id")
     List<SiteCategory> selectByCampusId(@Param("campusId") Long campusId);
+    List<SiteCategory> selectAll();
+    int insert(SiteCategory category);
+    int update(SiteCategory category);
+    int delete(@Param("id") Long id);
 }

@@ -15,8 +15,8 @@
 }
 
 .brand-logo {
-  width: 140rpx;
-  height: 140rpx;
+  width: 180rpx;
+  height: 180rpx;
   background: #ffffff;
   border-radius: 32rpx;
   display: flex;
@@ -27,8 +27,8 @@
 }
 
 .brand-logo image {
-  width: 100rpx;
-  height: 100rpx;
+  width: 140rpx;
+  height: 140rpx;
 }
 
 .brand-name {

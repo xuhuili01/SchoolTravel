@@ -23,15 +23,97 @@ Page({
     isLoadingMore: false,
   },
 
+  syncBookmarkStorage(contentId, isBookmarked) {
+    const normalizedId = Number(contentId);
+    let myBookmarks = wx.getStorageSync('myBookmarks') || [];
+
+    const hasBookmark = myBookmarks.some(item => {
+      if (typeof item === 'object' && item && item.contentId != null) {
+        return Number(item.contentId) === normalizedId;
+      }
+      return Number(item) === normalizedId;
+    });
+
+    if (isBookmarked) {
+      if (!hasBookmark) {
+        myBookmarks.push({
+          contentId: normalizedId,
+          time: new Date().toISOString(),
+        });
+      }
+    } else {
+      myBookmarks = myBookmarks.filter(item => {
+        if (typeof item === 'object' && item && item.contentId != null) {
+          return Number(item.contentId) !== normalizedId;
+        }
+        return Number(item) !== normalizedId;
+      });
+    }
+
+    const uniqMap = {};
+    myBookmarks.forEach(item => {
+      const id = typeof item === 'object' && item && item.contentId != null ? Number(item.contentId) : Number(item);
+      if (!Number.isFinite(id)) return;
+      if (!uniqMap[id]) {
+        uniqMap[id] = typeof item === 'object' && item && item.contentId != null
+          ? { ...item, contentId: id }
+          : { contentId: id, time: new Date().toISOString() };
+      }
+    });
+    myBookmarks = Object.values(uniqMap);
+
+    wx.setStorageSync('myBookmarks', myBookmarks);
+  },
+
   onCountsMessage(msg) {
     if (!msg || msg.type !== 'postCounts') return;
     if (this.data.postId === null || this.data.postId === undefined) return;
     if (String(msg.postId) !== String(this.data.postId)) return;
 
     const post = { ...(this.data.post || {}) };
-    if (msg.likeCount !== undefined) post.likes = msg.likeCount;
-    if (msg.bookmarkCount !== undefined) post.bookmarks = msg.bookmarkCount;
+
+    const currentLikes = Number(post.likes || 0);
+    const currentBookmarks = Number(post.bookmarks || 0);
+
+    let abnormal = false;
+
+    if (msg.likeCount !== undefined) {
+      const incomingLikes = Number(msg.likeCount);
+      // 保护：避免服务端推送异常值导致点赞数大幅回退（例如 13 -> 1）
+      if (Number.isFinite(incomingLikes) && incomingLikes >= 0) {
+        const allowDrop = currentLikes <= 1 ? 1 : 2;
+        if (incomingLikes >= currentLikes - allowDrop) {
+          post.likes = incomingLikes;
+        } else {
+          // 异常回退，标记需要重新拉取
+          abnormal = true;
+        }
+      }
+    }
+
+    if (msg.bookmarkCount !== undefined) {
+      const incomingBookmarks = Number(msg.bookmarkCount);
+      if (Number.isFinite(incomingBookmarks) && incomingBookmarks >= 0) {
+        const allowDrop = currentBookmarks <= 1 ? 1 : 2;
+        if (incomingBookmarks >= currentBookmarks - allowDrop) {
+          post.bookmarks = incomingBookmarks;
+        } else {
+          abnormal = true;
+        }
+      }
+    }
     this.setData({ post });
+
+    // 检测到异常计数，延迟重新拉取详情校准（防抖：3秒内只拉一次）
+    if (abnormal) {
+      const now = Date.now();
+      if (!this._lastDetailFetchTime || now - this._lastDetailFetchTime > 3000) {
+        this._lastDetailFetchTime = now;
+        setTimeout(() => {
+          this.loadPostDetail(this.data.postId);
+        }, 100);
+      }
+    }
   },
 
   onLoad(options) {
@@ -289,14 +371,19 @@ Page({
       return;
     }
 
+    // 记录点击瞬间的计数快照，避免 await 期间 websocket 推送更新导致“本地+1”叠加成 +2
+    const prevCount = Number((this.data.post && this.data.post.bookmarks) || 0);
+
     try {
       await apiInteraction.toggleBookmark(this.data.postId);
 
       const post = { ...this.data.post };
       post.isBookmarked = !post.isBookmarked;
-      post.bookmarks = Math.max(0, (post.bookmarks || 0) + (post.isBookmarked ? 1 : -1));
+      post.bookmarks = Math.max(0, prevCount + (post.isBookmarked ? 1 : -1));
 
       this.setData({ post });
+
+      this.syncBookmarkStorage(this.data.postId, post.isBookmarked);
 
       try {
         const eventChannel = this.getOpenerEventChannel && this.getOpenerEventChannel();

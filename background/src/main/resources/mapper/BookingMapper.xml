@@ -35,6 +35,19 @@
         SELECT * FROM booking WHERE date = #{date} AND status != '已取消'
     </select>
 
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT * FROM booking
+        <where>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <if test="date != null">
+                AND date = #{date}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
     <update id="update">
         UPDATE booking
         <set>

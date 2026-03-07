@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.guide.mapper.SiteCategoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.campus.guide.entity.SiteCategory">
+        <id column="id" property="id"/>
+        <result column="campus_id" property="campusId"/>
+        <result column="name" property="name"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM site_category WHERE id = #{id}
+    </select>
+
+    <select id="selectByCampusId" resultMap="BaseResultMap">
+        SELECT * FROM site_category WHERE campus_id = #{campusId} ORDER BY sort_order, id
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM site_category ORDER BY campus_id, sort_order, id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO site_category (campus_id, name, sort_order)
+        VALUES (#{campusId}, #{name}, #{sortOrder})
+    </insert>
+
+    <update id="update">
+        UPDATE site_category
+        <set>
+            <if test="campusId != null">campus_id = #{campusId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder}</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM site_category WHERE id = #{id}
+    </delete>
+
+</mapper>

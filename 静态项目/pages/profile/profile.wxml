@@ -25,7 +25,7 @@
             >{{isLoggedIn && userInfo && userInfo.nickname ? userInfo.nickname : '校园探索者'}}</text
           >
           <view class="user-level" wx:if="{{isLoggedIn}}">
-            <text class="level-text">Lv.5</text>
+            <text class="level-text">Lv.{{userLevel}}</text>
           </view>
         </view>
         <text class="user-id"
@@ -128,9 +128,6 @@
           <view class="menu-icon interactions-icon">
             <image src="/images/icons/profile/chats_regular_F97316_32px.svg" mode="aspectFit"></image>
           </view>
-          <view class="menu-badge" wx:if="{{myInteractions.length > 0}}"
-            >{{myInteractions.length}}</view
-          >
         </view>
         <text class="menu-text">我的互动</text>
         <text class="menu-desc">查看互动历史</text>

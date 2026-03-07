@@ -1,19 +1,14 @@
 // pages/map/search/search.js
-import map from '@data/map';
 import media from '@data/media';
-const siteApi = require('../../../../pages/map/site_api.js');
+const siteApi = require('../site_api.js');
 
 Page({
-  /**
-   * 页面的初始数据
-   */
   data: {
     content: null,
     search_id: 0,
-    all_site_data: map.site_data,
+    all_site_data: [],
     site_data: [],
-    historyStorage: [], // 历史搜索缓存
-
+    historyStorage: [],
     historyStorageShow: false,
 
     campus_name_list: [],
@@ -21,147 +16,111 @@ Page({
     campus_id: null,
     choose: 0,
 
-    // 图标
     delete: media.delete,
     searchIcon: media.searchIcon,
     history: media.history,
+
+    loading: true,
+    loadError: false,
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad(options) {
-    this.setData({
-      search_id: options.id,
-    });
-
-    // 历史搜索
-    let _this = this;
+    this.setData({ search_id: options.id });
+    const _this = this;
     wx.getStorage({
       key: 'historyStorage',
       success(res) {
-        _this.setData({
-          historyStorageShow: true,
-          historyStorage: res.data,
-        });
+        _this.setData({ historyStorageShow: true, historyStorage: res.data || [] });
       },
     });
-
-    const all_site_data = this.data.all_site_data;
-    const campus_name_list = all_site_data.map(item => item.name);
-    const campus_list = all_site_data.map(item => ({
-      id: item.id,
-      name: item.name,
-    }));
-
-    const choose = this.data.choose;
-    const campus_id = campus_list[choose].id;
-    const campus = all_site_data.find(item => item.id === campus_id);
-    const site_data = campus?.category_list || [];
-
-    this.setData({
-      campus_list,
-      campus_name_list,
-      site_data,
-    });
+    this.loadSiteData();
   },
 
-  // 切换校区
+  /** 从 API 加载地点数据（保证管理端修改能同步到搜索） */
+  async loadSiteData() {
+    this.setData({ loading: true, loadError: false });
+    try {
+      const campusData = await siteApi.getAllCampusData();
+      if (!campusData || campusData.length === 0) {
+        throw new Error('暂无地点数据');
+      }
+      const all_site_data = campusData.map(campus => ({
+        id: campus.id,
+        name: campus.name,
+        longitude: campus.longitude,
+        latitude: campus.latitude,
+        range: campus.range || [],
+        site_id: campus.siteId || [2, 1],
+        isUseMapImg: campus.isUseMapImg || false,
+        img: campus.img || '',
+        bounds: campus.bounds || {},
+        category_list: campus.categoryList || [],
+      }));
+
+      const campus_name_list = all_site_data.map(item => item.name);
+      const campus_list = all_site_data.map(item => ({ id: item.id, name: item.name }));
+      const choose = 0;
+      const campus_id = campus_list[choose]?.id;
+      const campus = all_site_data.find(item => item.id === campus_id);
+      const site_data = campus?.category_list || [];
+
+      this.setData({
+        all_site_data,
+        campus_name_list,
+        campus_list,
+        campus_id,
+        choose,
+        site_data,
+        loading: false,
+      });
+    } catch (err) {
+      console.error('地点数据加载失败:', err);
+      this.setData({ loading: false, loadError: true });
+      wx.showToast({ title: '加载失败，请重试', icon: 'none' });
+    }
+  },
+
+  onPullDownRefresh() {
+    this.loadSiteData().finally(() => wx.stopPullDownRefresh());
+  },
+
   changeCampus(e) {
-    const choose = e.detail.value;
-    const campus_id = this.data.campus_list[e.detail.value].id;
-
+    const choose = Number(e.detail.value);
+    const campus_id = this.data.campus_list[choose]?.id;
     const all_site_data = this.data.all_site_data;
     const campus = all_site_data.find(item => item.id === campus_id);
     const site_data = campus?.category_list || [];
-
-    this.setData({
-      choose,
-      campus_id,
-      site_data,
-    });
+    this.setData({ choose, campus_id, site_data });
   },
 
-  // 获取输入框的内容
   getContent(e) {
-    this.setData({
-      content: e.detail.value,
-    });
+    this.setData({ content: e.detail.value });
   },
 
-  // 保存历史搜索
   saveHistory() {
-    var content = this.data.content;
-    var historyStorage = this.data.historyStorage;
-    // 判断历史记录是否超过10条
-    if (historyStorage.length < 10) {
-      // 判断历史记录中有没有搜索过的词条
-      if (!historyStorage.includes(content)) {
-        historyStorage.unshift(content); // 未存在
-      } else {
-        // 已存在
-        let i = historyStorage.indexOf(content);
-        historyStorage.splice(i, 1);
-        historyStorage.unshift(content);
-      }
-    } else {
-      // 判断历史记录中有没有搜索过的词条
-      if (!historyStorage.includes(content)) {
-        historyStorage.splice(9, 1); // 删除最早的一个元素
-        historyStorage.unshift(content); // 未存在
-      }
-      // 有搜索记录，删除之前的旧记录，将新搜索值重新push到数组首位
-      else {
-        // 已存在
-        let i = historyStorage.indexOf(content);
-        historyStorage.splice(i, 1);
-        historyStorage.unshift(content);
-      }
+    const content = this.data.content;
+    let historyStorage = this.data.historyStorage || [];
+    if (historyStorage.includes(content)) {
+      historyStorage = historyStorage.filter(h => h !== content);
     }
-
-    // 储存搜索记录
-    wx.setStorage({
-      key: 'historyStorage',
-      data: historyStorage,
-    });
+    historyStorage.unshift(content);
+    if (historyStorage.length > 10) historyStorage = historyStorage.slice(0, 10);
+    wx.setStorage({ key: 'historyStorage', data: historyStorage });
+    this.setData({ historyStorage, historyStorageShow: true });
   },
 
-  // 搜索
   async goSearch() {
-    var content = this.data.content;
-    var historyStorage = this.data.historyStorage;
-    var site_data = this.data.site_data;
-    var result = [];
-
-    if (content != '' && content != null) {
-      this.saveHistory();
-    }
-
-    // 加载搜索历史
-    let _this = this;
-    wx.getStorage({
-      key: 'historyStorage',
-      success(res) {
-        _this.setData({
-          historyStorageShow: true,
-          historyStorage: res.data,
-        });
-      },
-    });
+    const content = this.data.content;
+    const site_data = this.data.site_data;
+    let result = [];
 
     if (content) {
-      wx.showLoading({
-        title: '搜索中...',
-        mask: true,
-      });
-
+      this.saveHistory();
+      wx.showLoading({ title: '搜索中...', mask: true });
       try {
-        // 尝试使用API搜索
         try {
           const apiResults = await siteApi.searchSites(content);
-
           if (apiResults && apiResults.length > 0) {
-            // 转换API数据格式以匹配本地数据结构
             result = apiResults.map(item => ({
               id: item.id || item.siteId,
               name: item.name || item.siteName,
@@ -171,97 +130,65 @@ Page({
               address: item.address || '',
               category: item.category || item.categoryName || '',
             }));
-
             wx.hideLoading();
-            this.setData({
-              result,
-            });
+            this.setData({ result });
             return;
           }
         } catch (apiError) {
           console.log('API搜索失败，使用本地搜索:', apiError);
         }
 
-        // 如果API搜索失败或没有结果，使用本地搜索
         for (let i = 0; i < site_data.length; i++) {
-          for (let j = 0; j < site_data[i].list.length; j++) {
-            var data = site_data[i].list[j];
-            if (data.name.match(content) || (data.aliases && data.aliases.match(content))) {
+          for (let j = 0; j < (site_data[i].list || []).length; j++) {
+            const data = site_data[i].list[j];
+            const kw = String(content).trim();
+            if ((data.name && data.name.includes(kw)) || (data.aliases && data.aliases.includes(kw))) {
               result.push(data);
             }
           }
         }
 
         wx.hideLoading();
-        this.setData({
-          result,
-        });
-
-        if (result.length == 0) {
-          wx.showToast({
-            icon: 'none',
-            title: '未找到结果',
-          });
+        this.setData({ result });
+        if (result.length === 0) {
+          wx.showToast({ icon: 'none', title: '未找到结果' });
         }
-      } catch (error) {
+      } catch (err) {
         wx.hideLoading();
-        console.error('搜索失败:', error);
-        wx.showToast({
-          icon: 'none',
-          title: '搜索失败，请重试',
-        });
+        wx.showToast({ icon: 'none', title: '搜索失败，请重试' });
       }
     } else {
-      wx.showToast({
-        icon: 'error',
-        title: '请输入内容',
-      });
+      wx.showToast({ icon: 'error', title: '请输入内容' });
     }
   },
 
-  // 通过历史记录搜素
   goHistorySearch(e) {
-    var content = e.currentTarget.dataset.postname;
-    this.setData({
-      content,
-    });
-
+    this.setData({ content: e.currentTarget.dataset.postname });
     this.goSearch();
   },
 
-  // 返回地图页并通过缓存传递参数
   tapback(e) {
-    var data = e.currentTarget.dataset;
-    let search_id = this.data.search_id;
-    var pages = getCurrentPages();
-    var prevPage = pages[pages.length - 2]; // 上一个页面
+    const data = e.currentTarget.dataset;
+    const search_id = this.data.search_id;
+    const pages = getCurrentPages();
+    const prevPage = pages[pages.length - 2];
     if (search_id == 1) {
-      // 直接调用上一个页面对象的setData()方法，把数据存到上一个页面中去
-      prevPage.setData({
-        start: data,
-      });
+      prevPage.setData({ start: data });
     } else {
-      prevPage.setData({
-        end: data,
-      });
+      prevPage.setData({ end: data });
     }
     wx.navigateBack({});
   },
 
-  // 清除搜索历史记录
   remove() {
-    var _this = this;
     wx.showModal({
       content: '确认清除所有历史记录?',
-      success(res) {
+      success: (res) => {
         if (res.confirm) {
           wx.removeStorage({
             key: 'historyStorage',
-            success(res) {
-              _this.setData({
-                historyStorage: [],
-              });
-              wx.setStorageSync('historyStorage', []);
+            success: () => {
+              this.setData({ historyStorage: [], historyStorageShow: false });
             },
           });
         }

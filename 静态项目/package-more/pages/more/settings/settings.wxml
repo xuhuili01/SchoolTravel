@@ -12,21 +12,21 @@
     <view class="settings-list">
       <view class="setting-item">
         <view class="setting-info">
-          <image class="setting-icon" src="/images/icons/profile/chats_regular_F97316_24px.svg" mode="aspectFit"></image>
+          <image class="setting-icon" src="/images/icons/profile/chats_regular_F97316_32px.svg" mode="aspectFit"></image>
           <text class="setting-name">消息通知</text>
         </view>
         <switch checked="{{messageNotification}}" bindchange="toggleMessageNotification" color="#0891B2"></switch>
       </view>
       <view class="setting-item">
         <view class="setting-info">
-          <image class="setting-icon" src="/images/icons/profile/heart_menu_fill_EF4444_24px.svg" mode="aspectFit"></image>
+          <image class="setting-icon" src="/images/icons/profile/heart_menu_fill_EF4444_32px.svg" mode="aspectFit"></image>
           <text class="setting-name">点赞提醒</text>
         </view>
         <switch checked="{{likeNotification}}" bindchange="toggleLikeNotification" color="#0891B2"></switch>
       </view>
       <view class="setting-item">
         <view class="setting-info">
-          <image class="setting-icon" src="/images/icons/profile/star_menu_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+          <image class="setting-icon" src="/images/icons/profile/star_menu_fill_F59E0B_32px.svg" mode="aspectFit"></image>
           <text class="setting-name">活动推送</text>
         </view>
         <switch checked="{{activityPush}}" bindchange="toggleActivityPush" color="#0891B2"></switch>

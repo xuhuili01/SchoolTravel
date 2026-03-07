@@ -1,5 +1,5 @@
 <!--pages/site/site.wxml-->
-<view class="card">
+<view class="card" wx:if="{{!loading && !loadError && site_data.length > 0}}">
   <view class="card-left">
     <scroll-view scroll-y="true" style="height: 100vh">
       <view class="card-left-scorll-view">
@@ -70,6 +70,13 @@
       </view>
     </scroll-view>
   </view>
+</view>
+
+<view class="card" wx:if="{{loading}}" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+  <text style="color: #999;">加载中...</text>
+</view>
+<view class="card" wx:if="{{loadError}}" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 60vh;" bindtap="loadSiteData">
+  <text style="color: #999; margin-bottom: 16rpx;">加载失败，点击重试</text>
 </view>
 
 <mp-dialog

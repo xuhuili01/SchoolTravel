@@ -3,9 +3,9 @@
   <!-- 顶部品牌区域 -->
   <view class="brand-section">
     <view class="brand-logo">
-      <image src="/images/tabbar/icon_home_HL.png" mode="aspectFit"></image>
+      <image src="/images/xiaohui.png" mode="aspectFit"></image>
     </view>
-    <text class="brand-name">校园智慧导览</text>
+    <text class="brand-name">经慧导</text>
     <text class="brand-slogan">探索校园，发现精彩</text>
     <view class="version-tag">v{{version}}</view>
   </view>
@@ -17,15 +17,15 @@
       <text class="section-title">项目介绍</text>
     </view>
     <view class="section-content">
-      <text class="about-text" decode="true">&emsp;&emsp;校园智慧导览是一款专为大学生设计的校园服务小程序，集成了校园地图导航、场所预约、文化交流、互动分享等功能，致力于为师生提供便捷的校园生活体验。</text>
-      <text class="about-text" decode="true">&emsp;&emsp;我们的目标是让每一位校园探索者都能轻松发现身边的美好，连接校园的每一个角落。</text>
+      <text class="about-text" decode="true">&emsp;&emsp;经慧导是一款专为湖北经济学院师生及游客设计的校园导览小程序，集成了校园地图导航、场所预约、文化交流、互动分享等功能，致力于为师生提供便捷的校园生活体验，为游客提供沉浸式的校园参观服务。</text>
+      <text class="about-text" decode="true">&emsp;&emsp;我们的目标是让每一位湖北经济学院的探索者都能轻松发现身边的美好，连接校园的每一个角落。</text>
     </view>
   </view>
 
   <!-- 核心功能 -->
   <view class="about-section">
     <view class="section-header">
-      <image class="section-icon" src="/images/icons/profile/star_menu_fill_F59E0B_24px.svg" mode="aspectFit"></image>
+      <image class="section-icon" src="/images/icons/profile/star_menu_fill_F59E0B_32px.svg" mode="aspectFit"></image>
       <text class="section-title">核心功能</text>
     </view>
     <view class="feature-grid">
@@ -55,17 +55,17 @@
   <!-- 联系我们 -->
   <view class="about-section">
     <view class="section-header">
-      <image class="section-icon" src="/images/icons/profile/chats_regular_F97316_24px.svg" mode="aspectFit"></image>
+      <image class="section-icon" src="/images/icons/profile/chats_regular_F97316_32px.svg" mode="aspectFit"></image>
       <text class="section-title">联系我们</text>
     </view>
     <view class="contact-list">
       <view class="contact-item">
         <text class="contact-label">邮箱</text>
-        <text class="contact-value">campus@example.edu.cn</text>
+        <text class="contact-value">1265928722@qq.com</text>
       </view>
       <view class="contact-item">
         <text class="contact-label">地址</text>
-        <text class="contact-value">校园信息技术中心</text>
+        <text class="contact-value">湖北经济学院</text>
       </view>
       <view class="contact-item">
         <text class="contact-label">工作时间</text>
@@ -77,7 +77,7 @@
   <!-- 致谢 -->
   <view class="about-section">
     <view class="section-header">
-      <image class="section-icon" src="/images/icons/profile/heart_menu_fill_EF4444_24px.svg" mode="aspectFit"></image>
+      <image class="section-icon" src="/images/icons/profile/heart_menu_fill_EF4444_32px.svg" mode="aspectFit"></image>
       <text class="section-title">特别致谢</text>
     </view>
     <view class="section-content">
@@ -87,7 +87,7 @@
 
   <!-- 底部版权 -->
   <view class="about-footer">
-    <text class="footer-text">© 2024 校园智慧导览团队 版权所有</text>
+    <text class="footer-text">© 2024 经慧导团队 版权所有</text>
     <text class="footer-text">Made with ❤️ for students</text>
   </view>
 </view>

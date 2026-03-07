@@ -106,4 +106,7 @@ module.exports = {
   start: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/start.png',
   end: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/end.png',
   car: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/car.png',
+  // 步行、骑行图标（使用本地图标）
+  person: '/images/walk.png',
+  bike: '/images/bike.png',
 };

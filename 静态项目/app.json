@@ -50,13 +50,6 @@
       ]
     },
     {
-      "root": "package-school",
-      "pages": [
-        "pages/school/school",
-        "pages/school/guidance/guidance"
-      ]
-    },
-    {
       "root": "package-more",
       "pages": [
         "pages/more/more",

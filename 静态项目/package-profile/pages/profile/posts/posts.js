@@ -71,6 +71,48 @@ Page({
     }
   },
 
+  syncBookmarkStorage(contentId, isBookmarked) {
+    const normalizedId = Number(contentId);
+    let myBookmarks = wx.getStorageSync('myBookmarks') || [];
+
+    const hasBookmark = myBookmarks.some(item => {
+      if (typeof item === 'object' && item && item.contentId != null) {
+        return Number(item.contentId) === normalizedId;
+      }
+      return Number(item) === normalizedId;
+    });
+
+    if (isBookmarked) {
+      if (!hasBookmark) {
+        myBookmarks.push({
+          contentId: normalizedId,
+          time: new Date().toISOString(),
+        });
+      }
+    } else {
+      myBookmarks = myBookmarks.filter(item => {
+        if (typeof item === 'object' && item && item.contentId != null) {
+          return Number(item.contentId) !== normalizedId;
+        }
+        return Number(item) !== normalizedId;
+      });
+    }
+
+    const uniqMap = {};
+    myBookmarks.forEach(item => {
+      const id = typeof item === 'object' && item && item.contentId != null ? Number(item.contentId) : Number(item);
+      if (!Number.isFinite(id)) return;
+      if (!uniqMap[id]) {
+        uniqMap[id] = typeof item === 'object' && item && item.contentId != null
+          ? { ...item, contentId: id }
+          : { contentId: id, time: new Date().toISOString() };
+      }
+    });
+    myBookmarks = Object.values(uniqMap);
+
+    wx.setStorageSync('myBookmarks', myBookmarks);
+  },
+
   onLoad(options) {
     console.log('我的发布页面加载');
     this.loadMyPosts();
@@ -362,6 +404,11 @@ Page({
     const index = e.currentTarget.dataset.index;
     if (!id) return;
 
+    this._bookmarkingMap = this._bookmarkingMap || {};
+    const guardKey = String(id);
+    if (this._bookmarkingMap[guardKey]) return;
+    this._bookmarkingMap[guardKey] = true;
+
     const { posts } = this.data;
     const post = posts[index];
     if (!post) return;
@@ -383,6 +430,8 @@ Page({
 
       this.setData({ posts });
 
+      this.syncBookmarkStorage(id, newIsBookmarked);
+
       wx.showToast({
         title: newIsBookmarked ? '收藏成功' : '已取消收藏',
         icon: 'none',
@@ -393,6 +442,8 @@ Page({
         title: '操作失败，请重试',
         icon: 'none',
       });
+    } finally {
+      this._bookmarkingMap[guardKey] = false;
     }
   },
 

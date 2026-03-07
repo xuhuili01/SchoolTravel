@@ -1,6 +1,6 @@
 // pages/culture/detail/detail.js
 const culture = require('../../../data/culture');
-const cultureApi = require('../../../../../pages/culture/culture_api.js');
+const cultureApi = require('../../../../pages/culture/culture_api.js');
 
 Page({
   /**

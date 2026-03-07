@@ -134,7 +134,10 @@
 
       <view class="card-container-weather-tmp">
         <view>{{now.temp}}°</view>
-        <view class="card-container-weather-tmp-icon">{{weatherIcon}}</view>
+        <view class="weather-icon-text">
+          <view class="card-container-weather-tmp-icon">{{weatherIcon}}</view>
+          <view class="card-container-weather-text">{{weatherText}}</view>
+        </view>
       </view>
 
       <view class="card-container-weather-info">

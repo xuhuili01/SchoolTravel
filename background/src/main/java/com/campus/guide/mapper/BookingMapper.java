@@ -12,6 +12,7 @@ public interface BookingMapper {
     Booking selectById(@Param("id") Long id);
     List<Booking> selectByUserId(@Param("userId") Long userId);
     List<Booking> selectByDate(@Param("date") LocalDate date);
+    List<Booking> selectByCondition(@Param("status") String status, @Param("date") LocalDate date);
     int update(Booking booking);
     int delete(@Param("id") Long id);
 }

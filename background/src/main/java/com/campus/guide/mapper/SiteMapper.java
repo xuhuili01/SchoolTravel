@@ -12,6 +12,7 @@ public interface SiteMapper {
     List<Site> selectByCampusId(@Param("campusId") Long campusId);
     List<Site> selectByCategoryId(@Param("categoryId") Long categoryId);
     List<Site> search(@Param("keyword") String keyword);
+    List<Site> selectByCondition(@Param("campusId") Long campusId, @Param("categoryId") Long categoryId, @Param("keyword") String keyword);
     int update(Site site);
     int delete(@Param("id") Long id);
 }

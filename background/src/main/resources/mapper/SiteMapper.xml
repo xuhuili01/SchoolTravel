@@ -41,6 +41,24 @@
         ORDER BY id
     </select>
 
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT * FROM site
+        <where>
+            <if test="campusId != null">
+                AND campus_id = #{campusId}
+            </if>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                     OR aliases LIKE CONCAT('%', #{keyword}, '%')
+                     OR description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY campus_id, category_id, id
+    </select>
+
     <update id="update">
         UPDATE site
         <set>

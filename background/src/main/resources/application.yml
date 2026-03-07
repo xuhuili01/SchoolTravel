@@ -10,8 +10,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: ${DB_URL:jdbc:mysql://localhost:3306/campus_tour?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:Xu15271649560}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   
   servlet:
     multipart:
@@ -53,5 +53,12 @@ wechat:
 # 管理员接口开关（为空表示禁用）。用于预约状态审核等后台操作。
 admin:
   key: ${ADMIN_KEY:}
+
+  jwt:
+    expiration: ${ADMIN_JWT_EXPIRATION:${jwt.expiration}}
+
+  bootstrap:
+    username: ${ADMIN_BOOTSTRAP_USERNAME:admin}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:admin123456}
 
 

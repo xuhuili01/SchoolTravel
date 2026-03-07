@@ -3,6 +3,7 @@ package com.campus.guide.util;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +18,22 @@ public class JwtUtil {
     private String secret;
 
     @Value("${jwt.expiration}")
+    private String expirationRaw;
+
     private Long expiration;
+
+    @PostConstruct
+    private void initExpiration() {
+        if (expirationRaw == null || expirationRaw.isBlank()) {
+            expiration = 86400000L;
+            return;
+        }
+        try {
+            expiration = Long.parseLong(expirationRaw.trim());
+        } catch (NumberFormatException e) {
+            expiration = 86400000L;
+        }
+    }
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));

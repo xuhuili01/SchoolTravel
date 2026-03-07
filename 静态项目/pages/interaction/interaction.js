@@ -33,6 +33,37 @@ Page({
     const postId = msg.postId;
     if (postId === undefined || postId === null) return;
 
+    const currentItem = (this.data.contentList || []).find(item => String(item.id) === String(postId));
+    if (!currentItem) return;
+
+    const currentLikes = Number(currentItem.likes || 0);
+    const currentBookmarks = Number(currentItem.bookmarkCount || 0);
+
+    let abnormal = false;
+
+    // 检测点赞数异常
+    if (msg.likeCount !== undefined) {
+      const incomingLikes = Number(msg.likeCount);
+      if (Number.isFinite(incomingLikes) && incomingLikes >= 0) {
+        const allowDrop = currentLikes <= 1 ? 1 : 2;
+        if (incomingLikes < currentLikes - allowDrop) {
+          abnormal = true;
+        }
+      }
+    }
+
+    // 检测收藏数异常
+    if (msg.bookmarkCount !== undefined) {
+      const incomingBookmarks = Number(msg.bookmarkCount);
+      if (Number.isFinite(incomingBookmarks) && incomingBookmarks >= 0) {
+        const allowDrop = currentBookmarks <= 1 ? 1 : 2;
+        if (incomingBookmarks < currentBookmarks - allowDrop) {
+          abnormal = true;
+        }
+      }
+    }
+
+    // 正常更新
     const contentList = (this.data.contentList || []).map(item => {
       if (String(item.id) !== String(postId)) return item;
       return {
@@ -42,6 +73,17 @@ Page({
       };
     });
     this.setData({ contentList });
+
+    // 检测到异常，重新拉取该帖子详情校准（防抖：3秒内同一帖子只拉一次）
+    if (abnormal) {
+      this._recalibrateMap = this._recalibrateMap || {};
+      const now = Date.now();
+      const lastTime = this._recalibrateMap[postId] || 0;
+      if (now - lastTime > 3000) {
+        this._recalibrateMap[postId] = now;
+        setTimeout(() => this.refreshSinglePost(postId), 100);
+      }
+    }
   },
 
   toDetail(e) {
@@ -498,6 +540,15 @@ Page({
 
     const id = e.currentTarget.dataset.id;
 
+    this._bookmarkingMap = this._bookmarkingMap || {};
+    const guardKey = String(id);
+    if (this._bookmarkingMap[guardKey]) return;
+    this._bookmarkingMap[guardKey] = true;
+
+    // 记录点击瞬间的计数快照，避免 await 期间 websocket 推送更新导致“本地+1”叠加成 +2
+    const prevItem = (this.data.contentList || []).find(item => String(item.id) === String(id));
+    const prevCount = prevItem ? Number(prevItem.bookmarkCount || 0) : 0;
+
     try {
       // 调用API切换收藏状态
       await api.post('/interaction/bookmark', null, {
@@ -520,12 +571,12 @@ Page({
       }
 
       const contentList = this.data.contentList.map(item => {
-        if (item.id === id) {
+        if (String(item.id) === String(id)) {
           return {
             ...item,
             isBookmarked: isBookmarked,
             showBookmarkAnimation: isBookmarked,
-            bookmarkCount: Math.max(0, (item.bookmarkCount || 0) + (isBookmarked ? 1 : -1)),
+            bookmarkCount: Math.max(0, prevCount + (isBookmarked ? 1 : -1)),
           };
         }
         return item;
@@ -563,6 +614,8 @@ Page({
         title: '操作失败',
         icon: 'none',
       });
+    } finally {
+      this._bookmarkingMap[guardKey] = false;
     }
   },
 
@@ -570,30 +623,75 @@ Page({
    * 同步收藏状态到本地存储
    */
   syncBookmarkStorage(contentId, isBookmarked) {
+    const normalizedId = Number(contentId);
     let myBookmarks = wx.getStorageSync('myBookmarks') || [];
+
+    const hasBookmark = myBookmarks.some(item => {
+      if (typeof item === 'object' && item && item.contentId != null) {
+        return Number(item.contentId) === normalizedId;
+      }
+      return Number(item) === normalizedId;
+    });
 
     if (isBookmarked) {
       // 添加收藏记录（存储为对象格式，包含时间信息）
-      if (
-        !myBookmarks.includes(contentId) &&
-        !myBookmarks.find(item => item.contentId === contentId)
-      ) {
+      if (!hasBookmark) {
         myBookmarks.push({
-          contentId: contentId,
+          contentId: normalizedId,
           time: new Date().toISOString(),
         });
       }
     } else {
       // 移除收藏记录
       myBookmarks = myBookmarks.filter(item => {
-        if (typeof item === 'object' && item.contentId) {
-          return item.contentId !== contentId;
+        if (typeof item === 'object' && item && item.contentId != null) {
+          return Number(item.contentId) !== normalizedId;
         }
-        return item !== contentId;
+        return Number(item) !== normalizedId;
       });
     }
 
+    // 去重：避免数字/字符串/对象重复或空白记录造成的重复存储
+    const uniqMap = {};
+    myBookmarks.forEach(item => {
+      const id = typeof item === 'object' && item && item.contentId != null ? Number(item.contentId) : Number(item);
+      if (!Number.isFinite(id)) return;
+      if (!uniqMap[id]) {
+        uniqMap[id] = typeof item === 'object' && item && item.contentId != null
+          ? { ...item, contentId: id }
+          : { contentId: id, time: new Date().toISOString() };
+      }
+    });
+    myBookmarks = Object.values(uniqMap);
+
     wx.setStorageSync('myBookmarks', myBookmarks);
+  },
+
+  /**
+   * 重新拉取单条帖子详情，用于 websocket 异常时校准
+   */
+  async refreshSinglePost(postId) {
+    try {
+      const result = await apiInteraction.getPostDetailWithStatus(postId);
+      if (!result || !result.post) return;
+
+      const postData = result.post;
+      const updatedContentList = this.data.contentList.map(item => {
+        if (String(item.id) !== String(postId)) return item;
+        return {
+          ...item,
+          likes: postData.likeCount || 0,
+          bookmarkCount: result.bookmarkCount || 0,
+          comments: postData.commentCount || 0,
+          views: postData.viewCount || 0,
+          isLiked: result.isLiked || false,
+          isBookmarked: result.isBookmarked || false,
+        };
+      });
+      this.setData({ contentList: updatedContentList });
+    } catch (error) {
+      console.error('刷新单条帖子详情失败:', error);
+    }
   },
 
   /**

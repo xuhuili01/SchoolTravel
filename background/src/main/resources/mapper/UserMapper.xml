@@ -21,6 +21,21 @@
         SELECT * FROM user WHERE id = #{id}
     </select>
 
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT *
+        FROM user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                (
+                nickname LIKE CONCAT('%', #{keyword}, '%')
+                OR openid LIKE CONCAT('%', #{keyword}, '%')
+                OR phone LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO user (openid, nickname, avatar_url, phone)
         VALUES (#{openid}, #{nickname}, #{avatarUrl}, #{phone})
@@ -35,6 +50,10 @@
         </set>
         WHERE id = #{id}
     </update>
+
+    <delete id="delete">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
 
 </mapper>
 

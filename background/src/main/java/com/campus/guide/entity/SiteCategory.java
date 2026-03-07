@@ -8,6 +8,7 @@ public class SiteCategory {
     private Long id;
     private Long campusId;
     private String name;
+    private Integer sortOrder;
     private LocalDateTime createTime;
 }
 

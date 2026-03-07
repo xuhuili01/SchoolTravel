@@ -38,6 +38,8 @@ Page({
     startImg: media.start,
     endImg: media.end,
     car: media.car,
+    person: media.person,
+    bike: media.bike,
 
     // 自定义图层、地图（初始为空，从API加载）
     groundoverlay: null,
@@ -865,7 +867,20 @@ Page({
         });
         let startImg = this.data.startImg;
         let endImg = this.data.endImg;
-        let car = this.data.car;
+        // 根据出行方式选择对应的移动图标
+        let moveIcon;
+        switch (this.data.mode) {
+          case 'walking':
+            moveIcon = this.data.person;
+            break;
+          case 'bicycling':
+            moveIcon = this.data.bike;
+            break;
+          case 'driving':
+          default:
+            moveIcon = this.data.car;
+            break;
+        }
         this.setData({
           markers: [
             {
@@ -900,7 +915,7 @@ Page({
               id: 2,
               latitude: start.latitude,
               longitude: start.longitude,
-              iconPath: car,
+              iconPath: moveIcon,
               width: 30,
               height: 30,
               callout: {
