@@ -40,6 +40,7 @@ Page({
     car: media.car,
     person: media.person,
     bike: media.bike,
+    jiantou: media.jiantou,
 
     // 自定义图层、地图（初始为空，从API加载）
     groundoverlay: null,
@@ -871,10 +872,10 @@ Page({
         let moveIcon;
         switch (this.data.mode) {
           case 'walking':
-            moveIcon = this.data.person;
+            moveIcon = this.data.jiantou;
             break;
           case 'bicycling':
-            moveIcon = this.data.bike;
+            moveIcon = this.data.jiantou;
             break;
           case 'driving':
           default:

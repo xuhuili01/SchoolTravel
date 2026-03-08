@@ -86,6 +86,7 @@ module.exports = {
 
   avatarUrl: '/images/hat.png',
   green_arrow: '/images/green_arrow.png',
+  jiantou: '/images/jiantou.png',
   note: '/images/note.png',
   users: '/images/users.png',
   chat: '/images/chat.png',
