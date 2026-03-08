@@ -20,17 +20,17 @@ Page({
     });
   },
 
-  // 跳转至地点汇总页
+  // 跳转至地点汇总页
   tosite() {
     wx.navigateTo({
-      url: '/pages/site/site',
+      url: '/package-map/pages/site/site',
     });
   },
 
-  // 跳转至地图页
+  // 跳转至地图页
   tomap() {
     wx.switchTab({
-      url: '../../map/map',
+      url: '/pages/map/map',
     });
   },
 });
