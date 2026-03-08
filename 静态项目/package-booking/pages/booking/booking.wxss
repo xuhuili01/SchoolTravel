@@ -306,7 +306,7 @@
 /* 提交按钮 */
 .submit-btn {
   background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 32rpx;
   font-weight: bold;
   padding: 25rpx;
